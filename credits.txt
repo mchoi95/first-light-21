@@ -1,0 +1,19 @@
+CREDITS
+
+3D city
+3D Visualisation Map (Tile-based models), Lands Department, The Government of the Hong Kong Special Administrative Region.
+Source: Common Spatial Data Infrastructure (CSDI) Portal, https://portal.csdi.gov.hk
+The Government of the Hong Kong SAR owns the intellectual property rights in this data. It is reproduced here under the CSDI Portal
+terms of use, trimmed, simplified, recoloured and relit. It is provided "as is"; the Government gives no warranty of any kind.
+
+Road positions
+(c) OpenStreetMap contributors, Open Database Licence, via Overture Maps Foundation.
+
+Field recordings, all CC0, from freesound.org
+AlaskaRobotics 221567, 221568 | toiletrolltube 181278, 179496 | issalcake 115920, 115921 | snakebarney 138114 | Clagnut 149465
+klangfabrik 117773, 117504 | eliasheuninck 29532 | Ryding 94343, 125966 | JohnsonBrandEditing 244310
+keweldog 181132, 182795, 223127 | dwareing 187769 | monotraum 208810 | mariiao2 238492
+
+Music and all other sound: made for this project.
+
+Typeface: Instrument Sans, SIL Open Font Licence.

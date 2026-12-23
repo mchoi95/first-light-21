@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#2a3440">
+<meta name="description" content="A half marathon through Hong Kong, before it happens.">
+<title>First Light</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232a3440'/><path d='M7 25C7 14 25 20 25 8' fill='none' stroke='%232f7dff' stroke-width='5' stroke-linecap='round'/><circle cx='25' cy='8' r='4' fill='%23fff'/></svg>">
+  <script type="module" crossorigin src="./assets/index-DOPMST8o.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-AyX8T9ql.css">
+</head>
+<body data-mode="load">
+<canvas id="gl" aria-label="Aerial 3D view of the Hong Kong half marathon course"></canvas>
+<div id="veil"></div><div class="shade"></div><div id="cards"></div>
+<p class="tag" id="tag"></p>
+<header class="stats"><div><i><svg viewBox="0 0 16 16"><path d="M4 13.500h5.500a2.500 2.500 0 0 0 0-5h-3a2.500 2.500 0 0 1 0-5H12"/><circle cx="2.800" cy="13.500" r="1.300"/><circle cx="13.200" cy="3.500" r="1.300"/></svg>Distance</i><b id="km"></b></div><div><i><svg viewBox="0 0 16 16"><path d="m1.500 12 4.500-5 3 3 5-6.500M10.500 3.500H14V7"/></svg>Climb</i><b id="up"></b></div><div><i><svg viewBox="0 0 16 16"><path d="M2.500 12.500a6 6 0 1 1 11 0M8 10l3-3.500"/></svg>Target pace</i><b id="pc"></b></div><div><i><svg viewBox="0 0 16 16"><circle cx="8" cy="9" r="5.500"/><path d="M8 6v3.200l2 1.200M6.500 1.500h3"/></svg>Elapsed</i><b id="el"></b></div></header>
+<p class="cr">3D map © Lands Department, HKSAR Government</p>
+<div id="cap" aria-live="polite"><p id="capT"></p></div>
+
+<section id="intro" aria-label="Start">
+  <div class="ttl"><h1>First Light</h1><p>Yanni, this is your half marathon.<br>Run it once before you run it.</p></div>
+  <form class="box" onsubmit="return false">
+    <div class="starts" role="radiogroup" aria-label="Start time">
+      <button type="button" role="radio" class="st day" data-start="490" aria-checked="true"><b>08:10</b><span>Morning, your wave</span></button>
+      <button type="button" role="radio" class="st dawn" data-start="330" aria-checked="false"><b>05:30</b><span>Dark, then dawn</span></button>
+    </div>
+    <div class="row"><span id="lg">Goal</span><small class="avg"></small><div class="step"><button type="button" data-goal="-30" aria-label="30 seconds faster">−</button><output class="goal" aria-labelledby="lg">1:58:30</output><button type="button" data-goal="30" aria-label="30 seconds slower">+</button></div></div>
+    <div class="row"><span>Line colour</span><div class="sw" role="radiogroup" aria-label="Line colour"></div></div>
+    <button id="bGo" class="go" disabled><i id="goP"></i><span id="goT">Building the city…</span></button>
+    <div class="lns"><button type="button" class="ln pcs">Pace per km</button><button type="button" class="ln bBr" disabled>Fly over the bridge</button></div>
+  </form>
+</section>
+
+<section id="hud" aria-label="Controls">
+  <div class="line2"><button id="bKm" class="km" aria-label="Pace for every kilometre"><span id="kmN"></span><b id="kmP"></b><svg viewBox="0 0 12 12"><path d="m3 7.500 3-3 3 3"/></svg></button><div class="gh" id="gh" hidden><i></i><span id="ghT"></span></div></div>
+  <div class="bar"><button id="bPlay" class="pp" aria-label="Stop and look around"><svg viewBox="0 0 24 24"><path class="pa" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="pl" d="M8 4.500v15l12-7.500z"/></svg></button>
+  <div class="prof" id="prof" role="slider" tabindex="0" aria-label="Position on the course, in kilometres" aria-valuemin="0" aria-valuemax="21.1" aria-valuenow="0"><canvas id="pcv"></canvas></div><b id="clock">08:10</b><button id="bBack" class="b2">Back to the run</button></div>
+</section>
+<nav id="tools"><button id="bSp" class="ic tx" aria-label="Speed 1×">1×</button><button id="bSound" class="ic" aria-label="Turn sound off" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wav" d="M16 8.500a5 5 0 0 1 0 7M18.600 6a8.600 8.600 0 0 1 0 12"/><path class="mut" d="m16 9 5 6m0-6-5 6"/></svg></button><button id="bMenu" class="ic" aria-label="Settings and splits"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h3m5 0h8"/><circle cx="15.500" cy="7" r="2.300"/><circle cx="9.500" cy="17" r="2.300"/></svg></button></nav>
+
+<section id="stop" class="sheet" aria-label="Stopped here">
+  <h2 id="sN"></h2><p class="zh" id="sZ" lang="zh-HK"></p>
+  <dl><div><dt>Elevation</dt><dd id="sE"></dd></div><div><dt>Target pace</dt><dd id="sP"></dd></div><div><dt>Elapsed</dt><dd id="sT"></dd></div><div><dt>Distance</dt><dd id="sD"></dd></div></dl>
+  <p class="tip" id="sTip"></p>
+  <button id="bRes" class="go">Keep running</button><div class="acts"><a id="bSV" class="b2" target="_blank" rel="noopener">See the real street</a><button id="bPh" class="b2">Photos here</button></div>
+  <p class="hint">Drag to look around. Pinch to move closer.</p>
+</section>
+
+<section id="fin" class="sheet" aria-label="Finished">
+  <p class="over" id="fO"></p><h2 id="fT"></h2><p id="fL"></p>
+  <button id="bAgain" class="go">Run it again</button><div class="acts"><button class="b2 pcs">Pace per km</button><button class="b2 bBr" disabled>Fly the bridge</button></div>
+</section>
+<dialog id="menu"><header><h2>Your race</h2><button class="ic x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+  <div class="row"><span id="lg2">Goal</span><div class="step"><button type="button" data-goal="-30" aria-label="30 seconds faster">−</button><output class="goal" aria-labelledby="lg2">1:58:30</output><button type="button" data-goal="30" aria-label="30 seconds slower">+</button></div><small class="avg"></small></div>
+  <div class="row"><label for="cGh">Race a 2:00:00 ghost</label><input type="checkbox" role="switch" id="cGh" checked></div>
+  <div class="row"><span>Line colour</span><div class="sw" role="radiogroup" aria-label="Line colour"></div></div>
+  <button class="b2 wide pcs">Pace for every kilometre</button>
+  <h3>About the numbers</h3><p class="note">The route follows the official 2027 half marathon map. Heights at each kilometre are read from the organiser’s 2026 course profile, so they are correct to about 1 m. Heights in between, marked “about”, the climb total and the pace changes on hills are estimates. The line itself sits on the surveyed road. Crowds, gantries and the inside of the tunnel are imagined.</p>
+  <h3>Street photos</h3><p class="note">Paste a free Mapillary token to see street photos inside this page. It stays on this phone.</p><div class="tok"><input id="tok" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="MLY|…" aria-label="Mapillary token"><button id="bTok" class="b2">Save</button></div><p class="note" id="tokS"></p>
+  <h3>Credits</h3><p class="note">3D city: 3D Visualisation Map © The Government of the Hong Kong Special Administrative Region, from the Lands Department through the <a href="https://portal.csdi.gov.hk" target="_blank" rel="noopener">CSDI Portal</a>. The Government owns the intellectual property in it. It is shown here trimmed, recoloured and relit. Road positions © OpenStreetMap contributors, via Overture Maps. The music was written for this. Field recordings are CC0, by the people listed <a href="credits.txt" target="_blank">here</a>.</p>
+</dialog>
+<dialog id="paces"><header><h2>Pace for every kilometre</h2><button class="ic x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+  <div class="row"><span id="lg3">Goal</span><small class="avg"></small><div class="step"><button type="button" data-goal="-30" aria-label="30 seconds faster">−</button><output class="goal" aria-labelledby="lg3"></output><button type="button" data-goal="30" aria-label="30 seconds slower">+</button></div></div>
+  <p class="note" id="spN"></p><table id="spl"><thead><tr><th>Km</th><th class="w">Pace</th><th>Clock</th><th>Hill</th></tr></thead><tbody></tbody></table><p class="note">Pace is minutes and seconds for that kilometre. Clock is your running time when it ends. Hill is how much higher or lower it finishes.</p></dialog>
+<dialog id="photos"><header><h2 id="phN">Photos here</h2><button class="ic x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div id="phB"></div></dialog>
+<div id="err" hidden role="alert"></div>
+</body></html>

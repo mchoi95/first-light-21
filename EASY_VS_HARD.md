@@ -40,10 +40,20 @@ Common knowledge, not traced to an official page: the Observation Wheel's 60 m, 
 ## What is real and what is imagined
 
 - **Real:** the city, bridges, roads and hills. They come from the Lands Department's photo-surveyed 3D map. Cars and buses on the race road were pressed flat and clean tarmac was laid on top.
+- **Survey quirks:** trees look like soft clay up close, some building sides facing away from the plane are blurry, and the map shows whatever stood there on the survey day (funfair tents and building sites on the Central waterfront, for example).
 - **Approximate:** which side of a dual carriageway the race uses where the map picture is too small to tell.
 - **Imagined:** the runners, crowds and how many people stand where; barriers; start and finish gates; every detail inside the tunnel; street lamp positions; lit windows at night; cables on Stonecutters Bridge are redrawn because the survey can't catch thin wires.
 - **Sound:** the music was written for this. The street, crowd, wind and sea are real recordings from other places, not from race day.
 - The race is still to come, so anything the organiser changes before 17 January 2027 is not in here.
+
+## Data use
+
+- Opening the page downloads about 32 MB. Running the whole course downloads up to about 300 MB of city, streamed as she moves. Use Wi-Fi the first time.
+- Busy views draw up to about 3 million triangles. The page lowers its own detail if a phone falls behind.
+
+## What was tested
+
+The whole course, start to finish, at both 05:30 and 08:10, at phone size (390 × 844) with no errors; the main buttons at 390 × 844 and 360 × 640; and that the page returns to the same spot by itself if the phone drops the 3D picture.
 
 ## Not tested
 

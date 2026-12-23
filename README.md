@@ -9,3 +9,5 @@ An interactive 3D run through the Hong Kong half marathon course. Press play and
 A personal project. Not connected with the race organisers.
 
 `npm install`, then `npm run dev`. `npm test` checks that the splits add up. `npm run build` makes the site in `dist`.
+
+The packed city (`public/map`, about 300 MB) is kept only on the `gh-pages` branch, in its `map` folder. Copy it to `public/map` before building. `tools/ride.cjs` rides the whole course and reports problems; `tools/aerial/` holds the steps that turn the official map sheets into the packed city.

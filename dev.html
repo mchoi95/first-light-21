@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#150c33">
+<meta name="description" content="A half marathon through Hong Kong, before it happens.">
+<title>First Light</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23150c33'/><circle cx='16' cy='18' r='7' fill='%23ffb46a'/><path d='M0 22h32v10H0z' fill='%233b2c78'/></svg>">
+</head>
+<body>
+<canvas id="gl" aria-label="3D view of the Hong Kong half marathon course"></canvas>
+<div id="cap" aria-live="polite"><p id="capT"></p></div>
+<header id="top">
+  <div class="where"><b id="clock">05:30</b><span id="place">Nathan Road</span><i id="placeZ" lang="zh-HK">彌敦道</i></div>
+  <button id="bSound" class="ic" aria-label="Turn sound off" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wav" d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.6 8.6 0 0 1 0 12"/><path class="mut" d="m16 9 5 6m0-6-5 6"/></svg></button>
+  <button id="bMenu" class="ic" aria-label="Settings and splits"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h3m5 0h8"/><circle cx="15.500" cy="7" r="2.300"/><circle cx="9.500" cy="17" r="2.300"/></svg></button>
+</header>
+
+<section id="intro" aria-label="Start">
+  <div class="ttl"><h1>First Light</h1><p lang="zh-HK">曙光</p></div>
+  <p class="ded">Yanni, this is your half marathon. Run it once before you run it.</p>
+  <form class="set" onsubmit="return false">
+    <div class="starts" role="radiogroup" aria-label="Start time">
+      <button type="button" role="radio" class="st dawn" data-start="330" aria-checked="false"><b>05:30</b><span>Dawn breaks as you run</span></button>
+      <button type="button" role="radio" class="st day" data-start="490" aria-checked="true"><b>08:10</b><span>Morning light, your wave</span></button>
+    </div>
+    <div class="row"><span id="lg">Goal</span><div class="step"><button type="button" data-goal="-30" aria-label="30 seconds faster">−</button><output id="goal" aria-labelledby="lg">1:58:30</output><button type="button" data-goal="30" aria-label="30 seconds slower">+</button></div><small id="avg">5:37 a km</small></div>
+    <div class="row"><span>Your glow</span><div class="sw" id="sw" role="radiogroup" aria-label="Runner colour"></div></div>
+    <button id="bGo" class="go" disabled><span id="goT">Laying the road…</span><i id="goP"></i></button>
+    <button type="button" id="bBridge" class="ln" disabled>Or fly over Stonecutters Bridge first</button>
+  </form>
+</section>
+
+<section id="hud" aria-label="Run">
+  <div class="ghost" id="gh" hidden><svg viewBox="0 0 10 14"><path d="M1 13V5a4 4 0 0 1 8 0v8L7 11l-2 2-2-2z"/></svg><span id="ghT">2:00:00 ghost, level</span></div>
+  <div class="bar">
+    <button id="bPlay" class="pp" aria-label="Stop and look around"><svg viewBox="0 0 24 24"><path class="pa" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="pl" d="M8 4.500v15l12-7.500z"/></svg></button>
+    <div class="num"><b id="el">0:00:00</b><small>elapsed</small></div>
+    <div class="num"><b id="km">0.0</b><small>km</small></div>
+    <div class="num"><b id="pc">5:37</b><small>target / km</small></div>
+  </div>
+  <div class="prof" id="prof" role="slider" tabindex="0" aria-label="Position on the course" aria-valuemin="0" aria-valuemax="21.1" aria-valuenow="0"><canvas id="pcv"></canvas></div>
+  <div class="spd" role="radiogroup" aria-label="Speed"><button role="radio" data-sp="j" aria-checked="true">Journey</button><button role="radio" data-sp="q" aria-checked="false">Quick</button><button role="radio" data-sp="r" aria-checked="false">Real pace</button></div>
+</section>
+
+<section id="stop" aria-label="Stopped here">
+  <h2 id="sN">Nathan Road</h2><p class="zh" id="sZ" lang="zh-HK"></p>
+  <dl><div><dt>Elevation</dt><dd id="sE"></dd></div><div><dt>Target pace</dt><dd id="sP"></dd></div><div><dt>Elapsed</dt><dd id="sT"></dd></div><div><dt>Distance</dt><dd id="sD"></dd></div></dl>
+  <p class="tip" id="sTip"></p>
+  <div class="acts"><button id="bRes" class="go sm">Keep running</button><a id="bSV" class="b2" target="_blank" rel="noopener">See the real street</a><button id="bPh" class="b2">Photos here</button></div>
+  <p class="hint">Drag to look around. Pinch to move closer.</p>
+</section>
+
+<section id="fin" aria-label="Finished">
+  <p class="over" id="fO">You finished</p><h2 id="fT">1:58:30</h2><p id="fL">You know this road now. On 17 January, it will know you.</p>
+  <div class="acts"><button id="bAgain" class="go sm">Run it again</button><button id="bSpl" class="b2">Your splits</button><button id="bBr2" class="b2">Fly the bridge</button></div>
+</section>
+
+<section id="brg" aria-label="Bonus flight"><p><b>Bonus flight.</b> The full marathon crosses Stonecutters Bridge. Your half turns back before it.</p><button id="bBack" class="b2">Back to the run</button></section>
+
+<dialog id="menu"><header><h2>Your race</h2><button class="ic x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+  <div class="row"><span id="lg2">Goal</span><div class="step"><button type="button" data-goal="-30" aria-label="30 seconds faster">−</button><output class="goal2" aria-labelledby="lg2">1:58:30</output><button type="button" data-goal="30" aria-label="30 seconds slower">+</button></div><small class="avg2"></small></div>
+  <div class="row"><label for="cGh">Race a 2:00:00 ghost</label><input type="checkbox" role="switch" id="cGh" checked></div>
+  <div class="row"><span>Your glow</span><div class="sw" id="sw2"></div></div>
+  <h3>Splits</h3><p class="note" id="spN"></p><table id="spl"><thead><tr><th>km</th><th>Split</th><th>Total</th><th>Climb</th></tr></thead><tbody></tbody></table>
+  <h3>About the numbers</h3><p class="note">The route follows the official 2027 half marathon map. Heights at each kilometre are read from the organiser’s 2026 course profile, so they are correct to about 1 m. Heights in between, marked ≈, and the pace changes on hills are estimates. The neon signs are imagined.</p>
+  <h3>Street photos</h3><p class="note">Paste a free Mapillary token to see street photos inside this page. It stays on this phone.</p><div class="tok"><input id="tok" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="MLY|…" aria-label="Mapillary token"><button id="bTok" class="b2">Save</button></div><p class="note" id="tokS"></p>
+  <h3>Credits</h3><p class="note">Map data © OpenStreetMap contributors, via Overture Maps. Terrain from Terrain Tiles on AWS. Buildings without a recorded height use an estimate. Everything you hear and see here was made for you. <span id="sfxc"></span></p>
+</dialog>
+<dialog id="photos"><header><h2 id="phN">Photos here</h2><button class="ic x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div id="phB"></div></dialog>
+<div id="err" hidden role="alert"></div>
+<script type="module" src="/src/dev.js"></script>
+</body></html>

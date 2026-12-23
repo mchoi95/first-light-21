@@ -1,0 +1,34 @@
+<meta charset=utf8><style>@font-face{font-family:L;src:url(WDXLLubrifontTC-Regular.ttf)}@font-face{font-family:N;src:url(NotoSerifTC-VF.ttf);font-weight:200 900}@font-face{font-family:K;src:url(LXGWWenKaiTC-Bold.ttf)}body{margin:0;background:#000}</style><canvas id=c width=2048 height=2048></canvas><p style="font-family:L">曙<b style="font-family:N;font-weight:900">曙</b><i style="font-family:K">曙</i></p>
+<script>
+const c=document.getElementById('c').getContext('2d');
+const PK='#ff5fa8',RD='#ff3b3f',GR='#3dffb0',BL='#4fb4ff',YL='#ffd24a',CY='#5ff2ff',WH='#fff1de',OR='#ff8a3c',VI='#b98bff';
+function rr(x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function tube(fn,col,w=5,glow=16){c.save();c.lineJoin=c.lineCap='round';c.strokeStyle=col;c.shadowColor=col;c.shadowBlur=glow;c.lineWidth=w;fn();c.shadowBlur=glow*.5;fn();c.shadowBlur=0;c.strokeStyle='rgba(255,255,255,.78)';c.lineWidth=w*.34;fn();c.restore()}
+function text(t,x,y,s,col,font='L',wt=''){c.save();c.font=`${wt} ${s}px ${font}`;c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.shadowColor=col;c.shadowBlur=s*.16;c.fillText(t,x,y);c.shadowBlur=s*.07;c.fillText(t,x,y);c.shadowBlur=0;c.globalAlpha=.55;c.fillStyle='#fff';if(font=='L'){c.strokeStyle=col;}c.fillText(t,x,y);c.restore()}
+function board(x,y,w,h,col){c.fillStyle=col;c.fillRect(x+3,y+3,w-6,h-6)}
+function V(i,t,col,fr,bg,font,wt,style=0){const x=i*128,y=0,w=128,h=512;board(x,y,w,h,bg);tube(()=>{rr(x+11,y+11,w-22,h-22,style?50:12);c.stroke()},fr,4);if(style==2)tube(()=>{rr(x+20,y+20,w-40,h-40,8);c.stroke()},col,2.5,8);const n=[...t].length,st=(h-56)/n,s=Math.min(84,st*.94);[...t].forEach((g,k)=>text(g,x+w/2,y+28+st*(k+.5),s,col,font,wt))}
+function H(i,t,col,fr,bg,font,wt,sub){const x=(i%4)*512,y=512+(i>>2)*128,w=512,h=128;board(x,y,w,h,bg);tube(()=>{rr(x+10,y+10,w-20,h-20,i%3?12:52);c.stroke()},fr,4);text(t,x+w/2,y+(sub?52:66),sub?66:82,col,font,wt);if(sub)text(sub,x+w/2,y+100,24,fr,'L')}
+function S(i,bg,fn){const x=(i%8)*256,y=1024+(i>>3)*256;c.save();board(x,y,256,256,bg);c.translate(x+128,y+128);fn();c.restore()}
+document.fonts.ready.then(async()=>{await Promise.all(['80px L','900 80px N','80px K'].map(f=>document.fonts.load(f,'茶曙')));
+const D='#12081f',D2='#1c0610',D3='#04141a',D4='#170f02';
+[['茶餐廳',GR,PK,D],['酒樓海鮮',RD,YL,D4,'N',900],['晨光冰室',CY,PK,D3],['大押',RD,GR,D2,'N',900,1],['藥行',GR,GR,D3,'K'],['雲吞麵',YL,RD,D2],['金行',YL,OR,D4,'N',900,2],['旅館',PK,CY,D],['涼茶',GR,YL,D3,'K'],['鐘錶眼鏡',BL,WH,D],['燒臘飯店',OR,RD,D2,'N',900],['琴行',VI,CY,D],['麻雀',RD,YL,D2,'K','',1],['糖水',PK,YL,D],['書局',WH,BL,D3,'N',900],['理髮',CY,RD,D]].forEach((a,i)=>V(i,...a));
+[['晨光冰室',CY,PK,D3,'L','','FIRST LIGHT CAFE'],['龍鳳酒樓',RD,YL,D4,'N',900],['小雞餐廳',YL,OR,D2,'L','','OPEN 24 HOURS'],['雲吞麵家',GR,PK,D],['海景大戲院',PK,BL,D,'L','','CINEMA'],['跌打',RD,GR,D3,'K'],['裁縫西服',WH,VI,D,'N',900],['唱片行',VI,CY,D,'L','','RECORDS'],['鮮果汁',OR,GR,D4],['夜貓士多',CY,YL,D3,'L','','STORE'],['蛋撻',YL,YL,D2,'K'],['花店',PK,GR,D,'K'],['加油',YL,PK,D2],['相機電器',BL,CY,D],['豆漿油條',WH,OR,D4],['天光早餐',OR,PK,D2,'L','','FROM 5 AM']].forEach((a,i)=>H(i,...a));
+const st=f=>()=>{c.beginPath();f();c.stroke()};
+S(0,D,()=>{tube(st(()=>c.arc(0,0,98,0,7)),RD,6);text('押',0,4,130,GR,'N',900)});
+S(1,D3,()=>{tube(st(()=>{c.moveTo(-60,-30);c.quadraticCurveTo(-55,70,0,70);c.quadraticCurveTo(55,70,60,-30);c.closePath()}),CY,6);tube(st(()=>c.arc(72,8,24,-1.4,1.6)),CY,5);[-28,2,32].forEach(x=>tube(st(()=>{c.moveTo(x,-50);c.bezierCurveTo(x+16,-66,x-14,-78,x,-98)}),PK,4))});
+S(2,D2,()=>{tube(st(()=>{c.arc(-10,18,58,0,7)}),YL,6);tube(st(()=>{c.arc(28,-48,34,0,7)}),YL,6);tube(st(()=>{c.moveTo(60,-54);c.lineTo(88,-44);c.lineTo(58,-36)}),OR,5);tube(st(()=>{c.moveTo(-34,14);c.quadraticCurveTo(-6,46,18,14)}),YL,4);tube(st(()=>{c.moveTo(-24,76);c.lineTo(-24,100);c.moveTo(6,76);c.lineTo(6,100)}),OR,4);tube(st(()=>c.arc(36,-54,3,0,7)),WH,4)});
+S(3,D,()=>{for(let k=0;k<5;k++)tube(st(()=>c.arc(0,0,20+k*19,0,7)),[PK,CY,YL,GR,RD][k],5,10)});
+S(4,D,()=>{tube(st(()=>{for(let k=0;k<11;k++){const a=k*Math.PI*.8-Math.PI/2;c[k?'lineTo':'moveTo'](Math.cos(a)*96,Math.sin(a)*96)}}),YL,5)});
+S(5,D3,()=>{tube(st(()=>{c.moveTo(-90,10);c.bezierCurveTo(-40,-60,40,-60,70,0);c.bezierCurveTo(40,60,-40,60,-90,10);c.moveTo(66,2);c.lineTo(100,-34);c.lineTo(100,40);c.closePath()}),OR,6);tube(st(()=>c.arc(-42,-6,5,0,7)),WH,4)});
+S(6,D2,()=>{text('囍',0,4,190,RD,'N',900)});
+S(7,D,()=>{tube(st(()=>{c.moveTo(-10,-96);c.lineTo(-50,8);c.lineTo(0,8);c.lineTo(-22,96);c.lineTo(58,-22);c.lineTo(8,-22);c.lineTo(36,-96);c.closePath()}),CY,6)});
+[['麵',YL,RD],['茶',GR,PK],['藥',GR,GR],['酒',RD,YL],['冰',CY,PK],['粥',OR,YL],['糖',PK,YL],['飯',WH,OR]].forEach(([g,a,b],i)=>S(8+i,i%2?D:D2,()=>{tube(()=>{rr(-104,-104,208,208,i%2?104:18);c.stroke()},b,5);text(g,0,6,150,a,i%3?'L':'N',900)}));
+// course furniture y 1536..2048
+c.fillStyle='#fff';const flat=(t,x,y,w,h,bg,fg,s,f='L',sub)=>{c.fillStyle=bg;c.fillRect(x,y,w,h);c.fillStyle=fg;c.font=`${s}px ${f}`;c.textAlign='center';c.textBaseline='middle';c.fillText(t,x+w/2,y+h/2+(sub?-h*.12:h*.03));if(sub){c.font=`${s*.36}px L`;c.fillText(sub,x+w/2,y+h*.8)}};
+flat('起點  START',0,1536,1024,160,'#ff8d86','#2a1048',120);flat('終點  FINISH',1024,1536,1024,160,'#ffd24a','#2a1048',120);
+for(let k=0;k<10;k++)flat(String(k),k*128,1696,128,192,'#2a1048','#ffe9d6',190);
+flat('km',1280,1696,192,192,'#2a1048','#ff9fae',120);
+flat('半程  HALFWAY',1472,1696,576,192,'#3ec9b4','#14093a',92);
+[['加油!','#ff5fa8','#fff4e0'],['YANNI 加油','#ffd24a','#2a1048'],['跑呀!','#38c9ff','#14093a'],['就到喇!','#ff7a3c','#fff4e0']].forEach(([t,b,f],i)=>flat(t,i*512,1888,512,160,b,f,112));
+document.title='ok'})
+</script>

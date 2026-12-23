@@ -1,0 +1,21 @@
+{
+  "name": "first-light-21",
+  "version": "1.0.0",
+  "description": "An interactive 3D run through Hong Kong",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "earcut": "^3.3.0",
+    "fflate": "^0.8.4",
+    "three": "^0.188.0",
+    "vite": "^8.4.5"
+  },
+  "private": true,
+  "type": "module"
+}

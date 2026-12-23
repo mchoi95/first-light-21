@@ -19,7 +19,7 @@ def sheet(u):
         def box(n):
             v=n['boundingVolume'];s=v.get('sphere') or v['box'][:3]+[float(np.linalg.norm(v['box'][3:]))];p=loc((T@np.r_[s[:3],1])[:3]);return p,s[3]
         def go(n,d):
-            uri=n.get('content',{}).get('uri');kids=n.get('children',[])
+            uri=os.path.normpath((n.get('content') or {}).get('uri') or (n.get('content') or {}).get('url') or '');uri=None if uri=='.' else uri;kids=n.get('children',[])
             if uri:
                 p,r=box(n);half=[r*.7,r*.7,r];D=dist(p-half,p+half)
                 if d==(2 if lab else 0): B.append((base+uri,T,D))

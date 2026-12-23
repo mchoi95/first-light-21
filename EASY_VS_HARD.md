@@ -1,0 +1,60 @@
+# Easy vs hard, and every number we can't fully vouch for
+
+A plain list. "Checked" means it comes from an official or published source. "Estimate" means we worked it out or chose it.
+
+## Numbers to treat as estimates
+
+| What | Value used | How sure | Why |
+|---|---|---|---|
+| Height at each whole kilometre | e.g. 12.5 m at the start, 20 m at 6–9 km, −30 m at 13 km | Within about 1 m | Read by eye off the organiser's printed **2026** course profile. The 2027 profile was not published as numbers. |
+| Heights between the kilometre marks | smooth curve | Estimate | Shown with the word "about" when you stop. |
+| Total climb | about 64 m | Estimate | Added up from that smooth curve. The real road has more small bumps; a watch will show a different figure. |
+| How much hills change the pace | about 3.3 % slower per 1 % up, 1.9 % quicker per 1 % down | Estimate | A softened "even effort" curve. Real runners vary. |
+| Target pace at any spot, and each kilometre's pace | from the goal time | The sum is exact, the shape is an estimate | The 22 rows always add up to the goal to the second. How the time is shared between kilometres depends on the two lines above. |
+| Lowest point of the tunnel | 13.0 km, −30 m | Within about 1 m and 100 m | Same printed profile. |
+| Where the tunnel starts and ends | 11.49 km and 14.04 km | Within about 30 m | Measured on the map, not published as race distances. |
+| Where the U-turn is | 6.48 km | Within about 30 m | Placed so the whole course measures 21.0975 km. The organiser's map shows the road, not the exact cone. |
+| Exact start and finish lines | Nathan Road by Middle Road; Victoria Park, Sugar Street side | Within about 30 m | Traced from the official map picture. |
+| Her start time | 08:10 | From you | Please check it against her race pack. Waves can move. |
+| Sunrise on 17 January 2027 | about 07:04 | Calculated | The 05:30 sky follows it. |
+| Clock and shadows in the 08:10 version | daylight in the photos | Not matched | The map photos were taken by plane on ordinary days, so shadows are not those of 08:10 in January. |
+| Coaching tips, drink and gel timing | general advice | Not medical advice | Drink table positions are not confirmed for 2027. |
+
+## Bonus flight over Stonecutters Bridge
+
+- The half marathon does **not** cross this bridge. The full marathon does. It is labelled as a bonus.
+- Distance, climb, pace and time shown during the flight belong to the flight only. They are estimates and not part of her race.
+
+## Facts on the white cards
+
+Checked against a published source:
+
+- Stonecutters Bridge: towers 298 m, main span 1,018 m ([Highways Department](https://www.hyd.gov.hk/en/information_corner/hyd_factsheets/doc/e_Stonecutters_Bridge.pdf))
+- ICC 484 m ([Skyscraper Center](https://www.skyscrapercenter.com/building/international-commerce-centre/137)), Two IFC 412 m ([Wikipedia](https://en.wikipedia.org/wiki/International_Finance_Centre_(Hong_Kong))), Central Plaza 374 m ([Skyscraper Center](https://www.skyscrapercenter.com/building/central-plaza/277))
+- Kowloon Park 13 hectares ([government notice](https://www.info.gov.hk/gia/general/202501/08/P2025010800222.htm))
+- Western Harbour Crossing about 2 km, opened 1997 (Transport Department)
+
+Common knowledge, not traced to an official page: the Observation Wheel's 60 m, Victoria Park's 19 hectares.
+
+## What is real and what is imagined
+
+- **Real:** the city, bridges, roads and hills. They come from the Lands Department's photo-surveyed 3D map. Cars and buses on the race road were pressed flat and clean tarmac was laid on top.
+- **Approximate:** which side of a dual carriageway the race uses where the map picture is too small to tell.
+- **Imagined:** the runners, crowds and how many people stand where; barriers; start and finish gates; every detail inside the tunnel; street lamp positions; lit windows at night; cables on Stonecutters Bridge are redrawn because the survey can't catch thin wires.
+- **Sound:** the music was written for this. The street, crowd, wind and sea are real recordings from other places, not from race day.
+- The race is still to come, so anything the organiser changes before 17 January 2027 is not in here.
+
+## Not tested
+
+- A real phone. Everything was checked in a phone-sized browser on a computer without a graphics card, so smoothness is designed for, not measured.
+- Safari on iPhone.
+- The Mapillary photos with a real token.
+- Street View opens Google's own page. Some spots, like the highway and tunnel, may open a little to one side.
+
+## Easy to change later
+
+Goal time, start time, line colour and the ghost (buttons in the app). Wording of tips and captions (`src/places.js`). Card text (`src/aerial/land.js`). Camera height and speed (`src/aerial/rig.js`).
+
+## Hard to change later
+
+The route itself, the detail of the city (hours of downloading and packing), and the music.

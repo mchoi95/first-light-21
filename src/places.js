@@ -1,13 +1,13 @@
 // Where she is, what to think. s = metres. sv:true gets a "real street" button; key moments also pre-simplify the far scenery.
 export const PLACES = [
   { s: 0, n: 'Nathan Road, Tsim Sha Tsui', z: '尖沙咀彌敦道', sv: 1, cap: 'Breathe. Everyone goes out too fast here. You won’t.', tip: 'Start calmer than you feel. The first 2 km should seem almost too easy.' },
-  { s: 700, n: 'Jordan', z: '佐敦', tip: 'Drop your shoulders and unclench your hands. The neon can do the shouting.' },
+  { s: 700, n: 'Jordan', z: '佐敦', tip: 'Drop your shoulders and unclench your hands. The signs can do the shouting.' },
   { s: 1450, n: 'Yau Ma Tei', z: '油麻地', sv: 1, tip: 'Run straight lines. Weaving through the crowd adds metres you didn’t sign up for.' },
   { s: 2140, n: 'Mong Kok, turning into Argyle Street', z: '旺角亞皆老街', sv: 1, key: 1, cap: 'Mong Kok. First corner, two kilometres already gone.', tip: 'Take the corner wide and smooth. No surge out of it.' },
   { s: 3100, n: 'Cherry Street to Lin Cheung Road', z: '櫻桃街 · 連翔道', sv: 1, tip: 'The city opens up. Find your rhythm: light, quick steps, about 176 a minute.' },
   { s: 4060, n: 'Lin Cheung Road', z: '連翔道', tip: 'Take a few sips at the first drink table, even if you’re not thirsty.' },
   { s: 5050, n: 'Onto the highway', z: '上公路', sv: 1, tip: 'A gentle rise. Let the pace drift to {pace} a km and keep the effort the same.' },
-  { s: 5740, n: 'Stonecutters Bridge comes into view', z: '昂船洲大橋', key: 1, cap: 'Stonecutters Bridge, holding up the dark. You only have to look at it.', tip: 'It’s exposed and windy up here. Tuck in behind someone and let them work.' },
+  { s: 5740, n: 'Stonecutters Bridge comes into view', z: '昂船洲大橋', key: 1, cap: 'Stonecutters Bridge. You don’t have to climb it. Just look at it.', tip: 'It’s exposed and windy up here. Tuck in behind someone and let them work.' },
   { s: 6476, n: 'The U-turn, Tsing Kwai Highway', z: '青葵公路折返點', sv: 1, key: 1, cap: 'The turn. From here, every step is towards the finish.', tip: 'Shorten your stride into the turn, then give yourself 200 m to settle again.' },
   { s: 7600, n: 'West Kowloon Highway', z: '西九龍公路', tip: 'If you planned a gel, about now is good. Wash it down at the next table.' },
   { s: 8900, n: 'Above the harbour', z: '西九龍公路', sv: 1, cap: 'Hong Kong Island, across the water. That’s where you’re going.', tip: 'Count breaths, not kilometres. In for three steps, out for three.' },

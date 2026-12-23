@@ -10,7 +10,7 @@ const SHOTS = [
   { b: 3, k: [[0, 12], [1, 330]], c: 'Yanni, this is your half marathon.' }, { b: 2, k: [[0, 1880], [1, 2275]] },
   { b: 3, k: [[0, 5480], [1, 6230]] }, { b: 2, k: [[0, 6380], [1, 6640]], c: 'The turn. Every step now is towards the finish.' }, { b: 1, k: [[0, 9500], [1, 9790]] },
   { b: 2, k: [[0, 11300], [1, 11600]], c: 'Under the harbour.' }, { b: 4, k: [[0, 13805], [.5, 14041], [1, 14420]], c: 'And there it is.', at: .6 },
-  { b: 2, k: [[0, 15450], [1, 15980]] }, { b: 1, k: [[0, 17150], [1, 17370]] },
+  { b: 2, k: [[0, 16165], [1, 16435]] }, { b: 1, k: [[0, 17150], [1, 17370]] },
   { b: 2, k: [[0, 20180], [1, 20520]], c: 'Last kilometre. Listen to them.' }, { b: 3, k: [[0, 20905], [.55, 21030], [1, 21097.5]] }, { b: 7, fin: 1 },
 ]; { let t = 0; for (const s of SHOTS) { s.t0 = t; t += s.b * BAR; s.t1 = t; s.f0 = Math.round(s.t0 * FPS); s.f1 = Math.round(s.t1 * FPS); } } const DUR = SHOTS[SHOTS.length - 1].t1;
 const at = (h, t) => { const u = Math.min(1, Math.max(0, (t - h.t0) / (h.t1 - h.t0))), K = h.k; for (let i = 1; i < K.length; i++) if (u <= K[i][0]) { const [a, s] = K[i - 1], [b, e] = K[i], v = (u - a) / (b - a), m = (e - s) / (b - a), m0 = i > 1 ? (m + (s - K[i - 2][1]) / (a - K[i - 2][0])) / 2 : m, m1 = i < K.length - 1 ? (m + (K[i + 1][1] - e) / (K[i + 1][0] - b)) / 2 : h.f1 === SHOTS[10].f1 ? m * .35 : m, d = b - a, v2 = v * v, v3 = v2 * v; return (2 * v3 - 3 * v2 + 1) * s + (v3 - 2 * v2 + v) * d * m0 + (3 * v2 - 2 * v3) * e + (v3 - v2) * d * m1; } return K[K.length - 1][1]; };

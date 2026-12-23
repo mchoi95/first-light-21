@@ -1,0 +1,13 @@
+// Shared light and haze for the aerial world. Colours are authored as seen on screen (no colour management).
+import * as THREE from 'three';
+export const SEA = 2.15;
+export const A = { uTime: { value: 0 }, uHaze: { value: new THREE.Color(.735, .775, .80) }, uHazeSun: { value: new THREE.Color(.90, .86, .79) }, uTop: { value: new THREE.Color(.335, .395, .465) }, uMid: { value: new THREE.Color(.60, .665, .715) }, uSunDir: { value: new THREE.Vector3(.78, .33, .53).normalize() }, uDens: { value: .000135 }, uGrade: { value: new THREE.Vector4(.76, 1.17, .035, 0) }, uPx: { value: new THREE.Vector2(1, 1) }, uRes: { value: new THREE.Vector2(1, 1) } };
+export const AIR = /* glsl */`uniform vec3 uHaze,uHazeSun,uTop,uMid,uSunDir; uniform float uDens,uTime; uniform vec4 uGrade;
+float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y); }
+vec3 airCol(vec3 d){ float s=pow(max(dot(normalize(vec3(d.x,0.,d.z)),normalize(vec3(uSunDir.x,0.,uSunDir.z))),0.),3.); return mix(uHaze,uHazeSun,s*.75); }
+vec3 sky(vec3 d){ float h=max(d.y,0.); vec3 c=mix(airCol(d),uMid,smoothstep(0.,.16,h)); c=mix(c,uTop,smoothstep(.10,.62,h)); vec2 q=d.xz/(d.y+.16); float cl=vn(q*1.3+uTime*.004)*.55+vn(q*3.1-uTime*.006)*.3+vn(q*7.)*.15; c=mix(c,mix(c,vec3(.86,.88,.89),.55),smoothstep(.50,.86,cl)*smoothstep(.03,.22,h)*.55); return c; }
+vec3 air(vec3 c,vec3 p,vec3 cam){ vec3 v=p-cam; float L=length(v); float hf=exp(-max(0.,(p.y+cam.y)*.5)*.0011); float f=1.-exp(-pow(L*uDens*mix(.75,1.15,hf),1.22)); return mix(c,airCol(v/L),clamp(f,0.,1.)); }
+vec3 grade(vec3 c){ float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,uGrade.x); c=pow(c,vec3(.93))*uGrade.y+uGrade.z; c*=mix(vec3(.955,.985,1.05),vec3(1.035,1.0,.955),smoothstep(.15,.75,l)); return mix(c,.74+(c-.74)*.42,step(.74,c)); }
+vec3 sea(vec3 p,vec3 cam,vec3 base){ vec3 v=normalize(cam-p); float L=distance(cam,p); float fd=1./(1.+L*.0016); vec2 q=p.xz; float t=uTime; vec2 g=vec2(vn(q*.055+vec2(t*.22,0.))-vn(q*.055+vec2(9.,t*.2)),vn(q*.07+vec2(3.,-t*.24))-vn(q*.07+vec2(t*.2,7.)))*.13*mix(.28,1.,fd)+vec2(vn(q*.31+t*.5)-.5,vn(q*.31-t*.45+5.)-.5)*.10*fd+vec2(vn(q*.92-t*.8)-.5,vn(q*.92+t*.7+5.)-.5)*.07*fd*fd; vec3 n=normalize(vec3(g.x,1.,g.y)); float fr=pow(1.-max(dot(n,v),0.),4.2)*.86+.03; vec3 r=reflect(-v,n); r.y=abs(r.y)+.02; vec3 c=mix(base,sky(normalize(r)),clamp(fr,0.,.82)); float sp=pow(max(dot(normalize(r),uSunDir),0.),180.); c+=vec3(1.,.95,.86)*sp*.55*fd; c+=(vn(q*.0045+t*.01)-.5)*.018; return c; }`;
+export const C2W = 'varying vec3 vW;';

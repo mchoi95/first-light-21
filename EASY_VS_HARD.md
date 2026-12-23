@@ -7,8 +7,9 @@ A plain list. "Checked" means it comes from an official or published source. "Es
 | What | Value used | How sure | Why |
 |---|---|---|---|
 | Height at each whole kilometre | e.g. 12.5 m at the start, 20 m at 6–9 km, −30 m at 13 km | Within about 1 m | Read by eye off the organiser's printed **2026** course profile. The 2027 profile was not published as numbers. |
+| The printed profile and the 3D survey disagree in places | about 8 m lower on the survey at 16–17 km (Central waterfront), about 8 m higher at 4.5 km (the flyover by Nam Cheong station) | Unresolved | The numbers on screen follow the organiser. The 3D line follows the surveyed road. If the survey is right, there is a short extra climb near 4 km and the Central stretch is flat. |
 | Heights between the kilometre marks | smooth curve | Estimate | Shown with the word "about" when you stop. |
-| Total climb | about 64 m | Estimate | Added up from that smooth curve. The real road has more small bumps; a watch will show a different figure. |
+| Total climb | about 64 m | Estimate, probably low | Added up from that smooth curve. The 3D survey suggests nearer 90 to 105 m, because the real road has flyovers and dips the printed profile smooths away. A watch may show more. |
 | How much hills change the pace | about 3.3 % slower per 1 % up, 1.9 % quicker per 1 % down | Estimate | A softened "even effort" curve. Real runners vary. |
 | Target pace at any spot, and each kilometre's pace | from the goal time | The sum is exact, the shape is an estimate | The 22 rows always add up to the goal to the second. How the time is shared between kilometres depends on the two lines above. |
 | Lowest point of the tunnel | 13.0 km, −30 m | Within about 1 m and 100 m | Same printed profile. |

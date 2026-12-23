@@ -15,6 +15,12 @@ def sheet(u):
     if bd>1500 or EX and not seen(bb[:2],bb[2:]): return
     z=Zip(url,name);F=[];B=[]
     fs=sorted(n for n in z.D if n.count('/')==1 and n.endswith('tileset.json'))
+    if not fs and 'tileset.json' in z.D:      # a few sheets come from another supplier: 150 m tiles, one file per texture size (L15 = 512 px ... L17 = 2048 px), split in two from L18
+        for n in json.loads(z.get('tileset.json'))['root']['children']:
+            u=os.path.normpath(n['content']['uri'])[:-5];T=np.eye(4);p=loc(np.array(n['boundingVolume']['sphere'][:3]));D=dist(p-76,p+76)
+            if D<1500: B.append((u+'_L15_00.b3dm',T,D))
+            if D<430: F.extend((q,T,D,3) for q in sorted(z.D) if q.startswith(u+'_L18_') and q.endswith('.b3dm')) if D<95 else F.append((u+'_L17_0000.b3dm',T,D,2))
+        return z,F,B
     for f in fs:
         base=f.rsplit('/',1)[0]+'/';j=json.loads(z.get(f));R=j['root'];T=np.array(R.get('transform',np.eye(4).ravel())).reshape(4,4).T
         lab='OSGBLab' in j['asset'].get('generatetool','')
@@ -48,7 +54,7 @@ def job(a):
     P0=parse(z.get(nm),T,True)
     for i,(P,uv,I,im) in enumerate(P0):
         if not im or len(I)<3: continue
-        f=f'{h}_{i}';o=P.mean(0);open(f'{out}/{f}.bin','wb').write((P-o).astype('<f4').tobytes()+uv.astype('<f4').tobytes()+I.astype('<u4').tobytes());open(f'{out}/{f}.jpg','wb').write(im[0]);lo,hi=P.min(0),P.max(0);r.append(dict(f=f,nv=len(P),ni=len(I),o=o.tolist(),err=[20,14,7,3.5,2][min(lev,4)],lev=lev,d=float(dist(lo,hi)),tex=True,lo=lo.tolist(),hi=hi.tolist(),sheet=z.name))
+        f=f'{h}_{i}';o=P.mean(0);open(f'{out}/{f}.bin','wb').write((P-o).astype('<f4').tobytes()+uv.astype('<f4').tobytes()+I.astype('<u4').tobytes());open(f'{out}/{f}.'+('ktx2' if 'ktx2' in im[1] else 'jpg'),'wb').write(im[0]);lo,hi=P.min(0),P.max(0);r.append(dict(f=f,nv=len(P),ni=len(I),o=o.tolist(),err=[20,14,7,3.5,2][min(lev,4)],lev=lev,d=float(dist(lo,hi)),tex=True,lo=lo.tolist(),hi=hi.tolist(),sheet=z.name))
     json.dump(r,open(f'{out}/{h}.j','w'));return r
 J=[(z,n,T,D,DF,l) for z,F,B in SH for n,T,D,l in F]+[(z,n,T,D,DB,0) for z,F,B in SH for n,T,D in B];M={DF:[],DB:[]};n=0;t0=time.time()
 with cf.ThreadPoolExecutor(10) as ex:

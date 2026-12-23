@@ -4,8 +4,8 @@ import sys,json,os,numpy as np;from scipy.spatial import cKDTree
 IDX,DB,DC,O=sys.argv[1:5];os.makedirs(O,exist_ok=True);mb=json.load(open(DB+'/m.json'));mc=json.load(open(DC+'/m.json'));used={m['sheet'] for m in mb};U=np.array([u[2] for u in json.load(open(IDX)) if u[1] in used],float);print(len(used),'sheets in use')
 out=[]
 for m in mb:
-    for e in('.bin','.jpg'):
-        if not os.path.exists(f"{O}/{m['f']}{e}"): os.symlink(os.path.abspath(f"{DB}/{m['f']}{e}"),f"{O}/{m['f']}{e}")
+    for e in('.bin','.jpg','.ktx2'):
+        if os.path.exists(f"{DB}/{m['f']}{e}") and not os.path.exists(f"{O}/{m['f']}{e}"): os.symlink(os.path.abspath(f"{DB}/{m['f']}{e}"),f"{O}/{m['f']}{e}")
     out.append(m)
 cut=0
 for m in mc:

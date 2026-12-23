@@ -39,3 +39,7 @@ input[type=checkbox]{appearance:none;width:52px;height:31px;border-radius:16px;b
 @media (max-height:640px) and (max-aspect-ratio:1/1){.ttl{padding-top:26px}.ttl p{margin-top:6px}.row{min-height:46px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .film .cr{left:calc(20*var(--u));bottom:18.5%;width:calc(250*var(--u));font-size:calc(9.5*var(--u))}.film :is(#hud,nav,#intro,#fin,#stop){display:none}
+
+/* after a jump: the streets here are still arriving */
+body::after{content:'Loading this stretch';position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);padding:.6em 1.1em;border-radius:99px;background:#17202bd9;color:#fff;font:600 15px/1.3 Ins,system-ui;opacity:0;visibility:hidden;transition:opacity .2s;pointer-events:none;z-index:4}
+body.wait::after{opacity:1;visibility:visible;transition-delay:.35s}

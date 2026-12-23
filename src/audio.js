@@ -1,5 +1,5 @@
 // Adaptive score and soundscape. All music loops share one clock, and every footstep lands on it (88 BPM, 176 steps a minute).
-import { T_IN, T_OUT } from './route.js'; import { journeyV } from './rig.js';
+import { T_IN, T_OUT } from './aerial/tunnel.js'; import { journeyV } from './aerial/rig.js';
 export const BEAT = 60 / 88, LOOP = 32 * BEAT, PRE = .175; const HALF = 21097.5;
 const cv = (P, s) => { if (s <= P[0][0]) return P[0][1]; for (let i = 1; i < P.length; i++) if (s <= P[i][0]) { const a = P[i - 1], b = P[i]; return a[1] + (b[1] - a[1]) * (s - a[0]) / (b[0] - a[0]); } return P[P.length - 1][1]; };
 // level of each music layer against distance

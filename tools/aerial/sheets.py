@@ -7,10 +7,12 @@ Q=np.r_[np.c_[c['x'],c['y']][k][::5],];Q2=np.c_[b['x'],b['y']][150::6]
 def dd(lo,hi,q): return np.sqrt((np.maximum(0,np.maximum(lo[:2]-q,q-hi[:2]))**2).sum(1)).min()
 def dist(lo,hi): return min(dd(lo,hi,Q),dd(lo,hi,Q2)+25)
 def lvl(d): return 3 if d<95 else 2 if d<430 else 0      # quadtree depth: 38 m, 76 m, 150 m pieces
-FINE=560;t0=time.time();jf=[];jb=[]
+FINE=560;EX=[tuple(map(float,q.split(','))) for q in os.environ.get('EXTRA','').split(';') if q]   # EXTRA='x,y,radius;...' adds views the course looks towards
+def seen(lo,hi): return any(np.hypot(max(0,lo[0]-x,x-hi[0]),max(0,lo[1]-y,y-hi[1]))<r for x,y,r in EX)
+t0=time.time();jf=[];jb=[]
 def sheet(u):
     near,name,bb,url=u; bd=dist(np.array(bb[:2]),np.array(bb[2:]));
-    if bd>1500: return
+    if bd>1500 or EX and not seen(bb[:2],bb[2:]): return
     z=Zip(url,name);F=[];B=[]
     fs=sorted(n for n in z.D if n.count('/')==1 and n.endswith('tileset.json'))
     for f in fs:
@@ -22,6 +24,12 @@ def sheet(u):
             uri=os.path.normpath((n.get('content') or {}).get('uri') or (n.get('content') or {}).get('url') or '');uri=None if uri=='.' else uri;kids=n.get('children',[])
             if uri:
                 p,r=box(n);half=[r*.7,r*.7,r];D=dist(p-half,p+half)
+                if EX:
+                    if d>=2 or not kids:
+                        if D>=430 and seen(p-half,p+half): F.append((base+uri,T,D,2))
+                        return
+                    for q in kids: go(q,d+1)
+                    return
                 if d==(2 if lab else 0): B.append((base+uri,T,D))
                 if D>FINE and d>=(2 if lab else 0): return
                 if d>=lvl(D)+(2 if lab else 0)+(1 if lab and lvl(D)==3 else 0) or not kids: F.append((base+uri,T,D,d));return

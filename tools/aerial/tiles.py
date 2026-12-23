@@ -6,7 +6,7 @@ def get(uri):
     if os.path.exists(p): return open(p,'rb').read()
     for k in range(5):
         try:
-            b=urllib.request.urlopen(urllib.request.Request(uri+'?key='+KEY,headers={'User-Agent':'Mozilla/5.0'}),timeout=60).read(); open(p+'.t','wb').write(b); os.replace(p+'.t',p); return b
+            b=urllib.request.urlopen(urllib.request.Request(uri+'?key='+KEY,headers={'User-Agent':'map-sheet-reader/1.0'}),timeout=60).read(); open(p+'.t','wb').write(b); os.replace(p+'.t',p); return b
         except Exception as e:
             if k==4 or getattr(e,'code',0) in(401,403,404): raise
             time.sleep(1.5*2**k)

@@ -11,7 +11,7 @@ A plain list. "Checked" means it comes from an official or published source. "Es
 | Heart rate zones | 50 to 100 % of 190, in five equal parts | Estimate | Her real zones may differ. |
 | Cadence on the watch | 176 steps a minute | **Example, not her data** | It matches the footsteps you hear and the arm swing you see. Her own cadence may differ. |
 | Eye height | 1.6 m | From you | |
-| Head movement | about 40 % of a recorded runner's | Chosen | Full movement felt like too much for a screen. It can be switched off. |
+| Head movement | a bit under half of a recorded runner's | Chosen | Full movement felt like too much for a screen. It can be switched off. |
 | Which half of Nathan Road the race uses, and its width | the left side, 9.9 m | Estimate | The official map is too small to show lanes. |
 | Lane widths, kerbs, median, railings, lamp posts, crossings | typical Hong Kong sizes | Estimate | Placed by rule, not measured. |
 | Where the building fronts stand, and their heights | measured from the government's 3D survey | Within a few metres | How each front looks is invented, and so is every shop name. |

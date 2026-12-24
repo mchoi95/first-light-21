@@ -51,3 +51,4 @@ body.wait::after{opacity:1;visibility:visible;transition-delay:.35s}
 #watch i{position:absolute;left:23%;right:23%;height:17%;background:linear-gradient(90deg,#c9cbcd,#fbfbfa 22%,#f4f4f3 74%,#bfc2c5)}#watch .st1{top:-9%;border-radius:18% 18% 0 0/38% 38% 0 0}#watch .st2{bottom:-9%;border-radius:0 0 18% 18%/0 0 38% 38%}
 #watch[aria-pressed=true]{--w:min(84vw,48vh);right:calc(50% - min(42vw,24vh));top:calc(env(safe-area-inset-top,0px) + 12vh)}#wbk{position:absolute;inset:0;z-index:5;background:#0b1118a6;opacity:0;pointer-events:none;transition:opacity .28s}#watch[aria-pressed=true]+#wbk{opacity:1;pointer-events:auto}
 [data-mode=load] #watch,[data-mode=intro] #watch{opacity:0;pointer-events:none}.eye .shade{opacity:.16}.eye :is(.stats,.tag,.cr,#ghT,#clock){text-shadow:0 0 3px #101820b0,0 1px 8px #101820d0}.eye #cards{display:none}.eye #bEye .own,body:not(.eye) #bEye .air{display:none}
+.eye #fin{opacity:0;visibility:hidden}

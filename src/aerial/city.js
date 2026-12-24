@@ -3,7 +3,7 @@
 import * as THREE from 'three'; import { MeshoptDecoder } from 'meshoptimizer/decoder'; import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js'; import { A, AIR, LIT, SEA } from './look.js';
 const VS = 'varying vec2 vU; varying highp vec3 vW; void main(){ vU=uv; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }';
 const MX = -7600, MY = -4800, MS = 20, MW = 660, MH = 560;      // where detail has replaced the backdrop: 20 m squares
-const FS = AIR + LIT + `uniform sampler2D map; varying vec2 vU; varying highp vec3 vW; uniform sampler2D uSet; uniform vec4 uSetB;
+const FS = AIR + LIT + `uniform sampler2D map; varying vec2 vU; varying highp vec3 vW; uniform sampler2D uSet;
 #ifdef BASE
 uniform sampler2D uMask; uniform float uDrop;
 #endif
@@ -49,5 +49,7 @@ export class City {
   kill(m) { this.group.remove(m); m.geometry.dispose(); m.material.uniforms.map.value.dispose(); m.material.dispose(); }
   drop(c) { for (const m of c.m) { this.mem -= m.by; this.kill(m); } c.m = []; c.st = 0; c.in = 0; this.paint(); }
   paint() { this.mask.fill(0); for (const c of this.cells) if (c.st === 3) for (const [x0, y0, x1, y1] of c.r) { const a = Math.max(0, Math.round((x0 - MX) / MS)), b = Math.min(MW, Math.round((x1 - MX) / MS)), e = Math.max(0, Math.round((y0 - MY) / MS)), f = Math.min(MH, Math.round((y1 - MY) / MS)); for (let y = e; y < f; y++) this.mask.fill(255, y * MW + a, y * MW + b); } this.mt.needsUpdate = true; }
+  // down in the street the first rows of buildings hide the rest of the city: leave out what cannot be seen
+  canyon(x, y, dx, dy) { const on = dx != null; if (!on && !this.cy) return; this.cy = on; for (const c of this.cells) if (c.st === 3) { let v = true; if (on) { const cx = Math.max(c.x0, Math.min(c.x1, x)) - x, cy = Math.max(c.y0, Math.min(c.y1, y)) - y, d = Math.hypot(cx, cy); if (d > 130) { v = false; for (const [a, b] of [[c.x0, c.y0], [c.x1, c.y0], [c.x0, c.y1], [c.x1, c.y1], [(c.x0 + c.x1) / 2, (c.y0 + c.y1) / 2]]) { const f = (a - x) * dx + (b - y) * dy; if (f > 0 && Math.abs((a - x) * dy - (b - y) * dx) < 95 + f * .10) v = true; } } } for (const m of c.m) m.visible = v; } }
   async settle(keep) { for (let i = 0; i < 4000; i++) { if (this.want(keep, 1, true) === 0 && !this.up.length && !this.cells.some((c) => c.st === 1 || c.st === 2)) return true; await new Promise((r) => setTimeout(r, 8)); } return false; }
 }

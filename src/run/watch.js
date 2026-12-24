@@ -11,6 +11,8 @@ export class Watch {
     const warm = 1 - Math.exp(-T / 170), eff = cl(paceAt(plan, 20) ? (plan.goal / plan.total * 1000) / pc : 1, .8, 1.2); const hr = on ? Math.round(112 + warm * (46 + 12 * s / plan.total) + (1 / eff - 1) * -0 + (pc > plan.goal / plan.total * 1000 ? 26 : 12) * (pc / (plan.goal / plan.total * 1000) - 1)) : 96;
     return { T, lap: s - a > 12 ? (T - Ta) / (s - a) * 1000 : pc, cur: on ? cur : 0, avg: s > 5 ? T / s * 1000 : pc, km: s / 1000, hr, cad: on ? cad : 0, tun, k, split: k > 0 ? spl[k - 1].split : 0 };
   }
+  // a place with its own clock (the bridge flight): time L(s) in seconds
+  other(s, L, cad, on) { const T = L(s), k = Math.floor(s / 1000), a = k * 1000, p = (L(s + 40) - L(Math.max(0, s - 40))) / (40 + Math.min(40, s)) * 1000; return { T, lap: s - a > 12 ? (T - L(a)) / (s - a) * 1000 : p, cur: p, avg: s > 5 ? T / s * 1000 : p, km: s / 1000, hr: 164, cad: on ? cad : 0, tun: false, k, split: k ? L(a) - L(a - 1000) : 0 }; }
   // call every step: true when a kilometre has just been completed
   tick(r, s, dt, jumped) { let hit = false; if (this.last != null && !jumped && r.k === this.last + 1 && r.k <= 21) { this.buzz = { t: 0, k: r.k, split: r.split }; hit = true; } if (jumped) this.buzz = null; this.last = r.k; if (this.buzz && (this.buzz.t += dt) > 6) this.buzz = null; return hit; }
   get shake() { const b = this.buzz; if (!b) return 0; const t = b.t; return (t < .42 || (t > .62 && t < 1.04)) ? Math.sin(t * 190) : 0; }
@@ -28,7 +30,7 @@ export class Watch {
     // heart rate
     f(700, 58); const hw = g.measureText(r.hr).width; const hx = 240 - (hw + 50) / 2; g.fillStyle = '#2f9bff'; g.save(); g.translate(hx + 19, 258); g.scale(1.25, 1.25); g.beginPath(); g.moveTo(0, 12); g.bezierCurveTo(-20, -3, -12, -17, 0, -7); g.bezierCurveTo(12, -17, 20, -3, 0, 12); g.fill(); g.restore(); tx(r.hr, hx + 48, 278, 700, 58, INK, 'left');
     // averages
-    tx('AVG. PACE', 128, 312, 600, 22); tx(ms(r.avg), 134, 366, 700, 56); g.fillStyle = '#e0302c'; g.fillRect(238, 294, 3, 78); tx('DISTANCE', 350, 312, 600, 22); tx(r.km.toFixed(2), 346, 366, 700, 56);
+    tx('AVG. PACE', 128, 312, 600, 22); tx(ms(r.avg), 134, 366, 700, 56); g.fillStyle = '#e0302c'; g.fillRect(238, 294, 3, 78); tx('DISTANCE', 350, 312, 600, 22); tx((Math.floor(r.km * 100 + 1e-6) / 100).toFixed(2), 346, 366, 700, 56);
     // cadence and its curved gauge
     f(700, 46); const cw = g.measureText(r.cad).width, cx = 240 - (cw + 50) / 2; this.shoe(g, cx, 395); tx(r.cad, cx + 50, 418, 700, 46, INK, 'left'); g.lineWidth = 11; const a0 = 2.42, a1 = .72; for (let i = 0; i < 5; i++) { const u = a0 - (a0 - a1) * i / 5 - .012, v = a0 - (a0 - a1) * (i + 1) / 5 + .012; g.strokeStyle = C5[i]; g.beginPath(); g.arc(240, 240, 211, u, v, true); g.stroke(); } const cf = cl((r.cad - 140) / 50, 0, 1), a = a0 - (a0 - a1) * cf; g.save(); g.translate(240 + Math.cos(a) * 211, 240 + Math.sin(a) * 211); g.rotate(a - Math.PI / 2); g.fillStyle = '#000'; g.fillRect(-7.5, -12, 15, 24); g.fillStyle = '#fff'; g.beginPath(); g.roundRect(-4.5, -10, 9, 20, 3); g.fill(); g.restore(); this.shine(g);
   }

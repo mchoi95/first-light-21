@@ -23,7 +23,7 @@ def load(n):
         M=np.array([W[a] for a in nm])@ib;w=r('WEIGHTS_0',4);w/=w.sum(1,keepdims=True);b=r('JOINTS_0',4).astype(int);P=r('POSITION',3)
         V=np.einsum('nk,nkij,nj->ni',w,M[b],np.c_[P,np.ones(len(P))])[:,:3];N=np.einsum('nk,nkij,nj->ni',w,M[b][:,:,:3,:3],r('NORMAL',3));N/=np.linalg.norm(N,axis=1,keepdims=True)
         # loose fist: bend every finger joint towards the palm, then everything rides on the hand bone
-        for s in('L','R'):
+        for s in('L','R') if FIST else():
             for f in range(5):
                 chain=[f'Bip01 {s} Finger{f}{x}' for x in('','1','2')];h=W[f'Bip01 {s} Hand'][:3,3];palm=np.cross(W[f'Bip01 {s} Finger1'][:3,3]-h,W[f'Bip01 {s} Finger4'][:3,3]-h)*(1 if s=='L' else -1);palm/=np.linalg.norm(palm)
                 T=np.eye(4);G={}
@@ -40,7 +40,7 @@ def load(n):
         img={q:np.asarray(Image.open(d+J['mats'][p['mat']][q]).convert('RGBA' if q=='col' else 'RGB').resize((1024,1024),Image.LANCZOS)).astype('f4')/255 for q in('col','nor') if q in J['mats'][p['mat']]}
         out.append(dict(kind=p['mat'].split('_')[-1],V=V,N=N,U=r('TEXCOORD_0',2),B=bb,W=w,I=I,l=l,img=img,src=n))
     _c[n]=out;return out
-dV={};PALM=1
+dV={};PALM=-1;FIST=1
 def pick(n,kind,ids=None,no=()):
     p=next(x for x in load(n) if x['kind']==kind);t=p['l'][p['I'][:,0]];k=np.isin(t,ids) if ids is not None else ~np.isin(t,list(no));return dict(p,I=p['I'][k])
 def raster(U,I,A,S):
@@ -189,6 +189,7 @@ def build(name,s):
      cx,cy=560,2000;col[cy-20:cy+20,cx-20:cx+20]=[.74,.74,.74,1];msk[cy-20:cy+20,cx-20:cx+20]=0;nor[cy-20:cy+20,cx-20:cx+20]=[.5,.5,1]
      if s.get('cap'):
          v,n,i=cap(pick(s['head'],'head',[l[np.argmax(V[:,1])]]),g);k=len(v);add({},v,np.tile([cx/1024,cy/2048],(k,1)),2,n,np.tile([5,0,0,0],(k,1)),np.tile([1.,0,0,0],(k,1)),i)
+    if 'head' not in s: col[...,3]=1
     # bleed colours outside the islands
     i=edt(~hit,return_distances=False,return_indices=True);col[...,:3]=col[...,:3][i[0],i[1]];nor=nor[i[0],i[1]];msk=msk[i[0],i[1]]
     V,N,U,Bn,W,I,P=[np.concatenate(a) for a in(MV,MN,MU,MB,MW,MI,MP)]

@@ -2,6 +2,32 @@
 
 A plain list. "Checked" means it comes from an official or published source. "Estimate" means we worked it out or chose it.
 
+## First person (new). Nathan Road only so far, about 0.7 to 1.5 km
+
+| What | Value used | How sure | Why |
+|---|---|---|---|
+| Time, distance, average pace, lap pace, km split on the watch | from the pacing plan | Exact to the plan | All read from the same plan at the same spot, so they agree at any speed or after a skip. The plan's own shape is still an estimate (see the table below). |
+| Heart rate on the watch | about 150 at 1 km, rising slowly | **Example, not her data** | A typical half marathon curve. Assumes a maximum of 190, which we chose. |
+| Heart rate zones | 50 to 100 % of 190, in five equal parts | Estimate | Her real zones may differ. |
+| Cadence on the watch | 176 steps a minute | **Example, not her data** | It matches the footsteps you hear and the arm swing you see. Her own cadence may differ. |
+| Eye height | 1.6 m | From you | |
+| Head movement | about 40 % of a recorded runner's | Chosen | Full movement felt like too much for a screen. It can be switched off. |
+| Which half of Nathan Road the race uses, and its width | the left side, 9.9 m | Estimate | The official map is too small to show lanes. |
+| Lane widths, kerbs, median, railings, lamp posts, crossings | typical Hong Kong sizes | Estimate | Placed by rule, not measured. |
+| Where the building fronts stand, and their heights | measured from the government's 3D survey | Within a few metres | How each front looks is invented, and so is every shop name. |
+| Kilometre marker, banners, barriers | our own design | Imagined | The organiser's 2027 design is not known. |
+| Sun height | drawn 1.4 times higher than the real sun at 08:15 | Chosen | The true sun is so low that nearly the whole street would be in shade. |
+| Number of runners and spectators near her | 330 runners in about 130 m | Imagined | |
+| Runners' speed, height, build and stride | spread around her pace | Imagined | Each runner's stride is tied to their speed, so a planted foot moves less than about 0.5 cm. |
+
+**Where the running comes from.** The bodies are Microsoft Rocketbox avatars (MIT licence). We could not confirm in writing that the library's own running clips were motion-captured, so the running is from Carnegie Mellon's motion capture database, which is. The spectators' clapping, cheering and waving are the library's own clips.
+
+**What was hard here:** keeping feet planted after moving a recorded run onto a different body; hands (the recordings have no fingers, so the loose fists are posed by us); making the photo city disappear exactly where the detailed street begins; keeping hundreds of people light enough for a phone.
+
+**Stonecutters Bridge.** Her half marathon does not cross it. She can feel that climb in first person only in the bonus run. On her real course the climb she will feel is the highway ramp between about 5 and 6 km.
+
+**Not tested in first person:** a real phone, Safari, and the sound by ear. iPhones do not let web pages vibrate, so there the watch buzz is sound and movement only.
+
 ## Numbers to treat as estimates
 
 | What | Value used | How sure | Why |

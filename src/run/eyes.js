@@ -1,6 +1,6 @@
 // Her eyes, arms and wrist watch. Head and arms move with a recorded runner; the steps land on the beat of the sound.
 import * as THREE from 'three'; import { A, AIR } from '../aerial/look.js'; import { P } from './people.js';
-export const CAD = 176, EYE = 1.6; const SC = .93; export const ARM = { up: .205, fw: .285, roll: .95 };
+export const CAD = 176, EYE = 1.6; const SC = .93; export const ARM = { up: .24, fw: .285, roll: .95 };
 export class Eyes {
   constructor(people, scene, watch, clip = 1) {
     this.P = people; this.watch = watch; const tb = this.tb = people.tb.F, NF = 32; this.clip = clip; const H = tb.head, o = clip * NF; this.h = []; let m = [0, 0, 0]; for (let i = 0; i < NF; i++) { const v = [H[(o + i) * 3], H[(o + i) * 3 + 1], H[(o + i) * 3 + 2]]; this.h.push(v); m = m.map((x, k) => x + v[k] / NF); } this.h = this.h.map((v) => v.map((x, k) => (x - m[k]) * SC)); this.strike = people.J.anim.clips.F[clip].strike; this.k = 1; this.ph = 0;

@@ -2,7 +2,7 @@
 // The morning is the base look; dawn is only colour and light laid over the same city.
 import * as THREE from 'three';
 export const SEA = 2.15; const V = (v) => ({ value: v }), C = (...a) => new THREE.Color(...a);
-export const A = { uTime: V(0), uHaze: V(C()), uHazeSun: V(C()), uTop: V(C()), uMid: V(C()), uAmb: V(C(1, 1, 1)), uSea: V(C()), uCloud: V(C()), uSunDir: V(new THREE.Vector3()), uSunC: V(C()), uDens: V(.000135), uNight: V(0), uLamp: V(0), uGrade: V(new THREE.Vector4(.76, 1.17, .035, 0)), uRes: V(new THREE.Vector2(1, 1)), uSet: V(null), uShd: V(null), uSunOn: V(0), uSetB: V(new THREE.Vector4(0, 0, 0, 0)) }; { const t = new THREE.DataTexture(new Uint8Array(4), 1, 1, THREE.RedFormat); t.needsUpdate = true; A.uSet.value = A.uShd.value = t; }
+export const A = { uTime: V(0), uHaze: V(C()), uHazeSun: V(C()), uTop: V(C()), uMid: V(C()), uAmb: V(C(1, 1, 1)), uSea: V(C()), uCloud: V(C()), uSunDir: V(new THREE.Vector3()), uSunC: V(C()), uDens: V(.000135), uNight: V(0), uLamp: V(0), uGrade: V(new THREE.Vector4(.76, 1.17, .035, 0)), uRes: V(new THREE.Vector2(1, 1)), uSet: V(null), uShd: V(null), uSunOn: V(0), uSetB: V(new THREE.Vector4(0, 0, 0, 0)), uShB: V(new THREE.Vector4(0, 0, 0, 0)) }; { const t = new THREE.DataTexture(new Uint8Array(4), 1, 1, THREE.RedFormat); t.needsUpdate = true; A.uSet.value = A.uShd.value = t; }
 // minute of day: haze, haze towards the sun, zenith, middle sky, light on the city, sea body, cloud, sun glint, night, lamps
 const K = [
   [330, [.115, .125, .195], [.150, .135, .200], [.020, .030, .080], [.050, .068, .140], [.150, .185, .330], [.030, .055, .095], [.10, .12, .20], [0, 0, 0], 1, 1],
@@ -19,9 +19,14 @@ export function setTime(m) {
   A.uNight.value = a[9] + (b[9] - a[9]) * t; A.uLamp.value = a[10] + (b[10] - a[10]) * t; A.uDens.value = .000135 * (1 - .22 * A.uNight.value); const alt = Math.max(.05, (m - 424) * .19 * Math.PI / 180), az = (113 + (m - 424) * .13) * Math.PI / 180; A.uSunDir.value.set(Math.sin(az) * Math.cos(alt), Math.sin(alt), -Math.cos(az) * Math.cos(alt)); A.min = m;
 }
 setTime(490);
-export const AIR = /* glsl */`uniform vec3 uHaze,uHazeSun,uTop,uMid,uSunDir,uAmb,uSea,uCloud,uSunC; uniform float uDens,uTime,uNight,uLamp; uniform vec4 uGrade,uSetB; uniform highp sampler2D uShd; uniform float uSunOn;
+export const AIR = /* glsl */`uniform vec3 uHaze,uHazeSun,uTop,uMid,uSunDir,uAmb,uSea,uCloud,uSunC; uniform float uDens,uTime,uNight,uLamp; uniform vec4 uGrade,uSetB,uShB; uniform highp sampler2D uShd; uniform float uSunOn;
 // how much sun reaches a point of the street: the map holds the height up to which the buildings keep it in shade
-float sunv(vec3 p,vec3 n){ if(uSunOn<.01) return 0.; vec2 b=(vec2(p.x+n.x*2.4,-(p.z+n.z*2.4))-uSetB.xy)/uSetB.zw; if(b.x<0.||b.y<0.||b.x>1.||b.y>1.) return uSunOn; float h=texture2D(uShd,b).r; return smoothstep(h-.5,h+1.1,p.y)*uSunOn; }
+float sunv(vec3 p,vec3 n){ if(uSunOn<.01) return 0.; if(uShB.z<1.) return uSunOn; vec2 b=(vec2(p.x+n.x*2.4,-(p.z+n.z*2.4))-uShB.xy)/uShB.zw; if(b.x<0.||b.y<0.||b.x>1.||b.y>1.) return uSunOn; float h=texture2D(uShd,b).r; return smoothstep(h-.5,h+1.1,p.y)*uSunOn; }
+// how dark it is under bridges and buildings, and where the street lamps shine
+float cov(vec3 p){ if(uShB.z<1.) return 0.; vec2 b=(vec2(p.x,-p.z)-uShB.xy)/uShB.zw; if(b.x<0.||b.y<0.||b.x>1.||b.y>1.) return 0.; vec4 t=texture2D(uShd,b); return t.g*(1.-smoothstep(t.b-.4,t.b+.6,p.y)); }
+float pool(vec3 p){ if(uShB.z<1.) return .7; vec2 b=(vec2(p.x,-p.z)-uShB.xy)/uShB.zw; if(b.x<0.||b.y<0.||b.x>1.||b.y>1.) return .7; return .30+.95*texture2D(uShd,b).a; }
+// bright things roll off softly instead of burning out
+vec3 soft(vec3 c){ return mix(c,1.-.34*exp(-(c-.66)/.34),step(.66,c)); }
 float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y); }
 vec3 airCol(vec3 d){ float s=max(dot(normalize(vec3(d.x,0.,d.z)+1e-5),normalize(vec3(uSunDir.x,0.,uSunDir.z))),0.); return mix(uHaze,uHazeSun,(s*s*s)*.75); }

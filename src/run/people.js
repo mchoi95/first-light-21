@@ -1,7 +1,7 @@
 // Lifelike people. Rocketbox bodies (MIT) in race kit, moved by motion-captured runs (CMU), posed on the graphics chip.
 // Stride is tied to ground speed, so a planted foot stays where it lands.
 import * as THREE from 'three'; import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js'; import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'; import { A, AIR } from '../aerial/look.js'; const SHF = 'varying highp vec3 vW; void main(){ float a=sunv(vW,vec3(0.))*.46; if(a<.01) discard; gl_FragColor=vec4(.10,.115,.16,a); }';
-const NF = 32, NB = 22, MAXI = [36, 110, 240]; export const P = { uSunK: { value: .12 }, uLit: { value: 1 }, uSlope: { value: 0 } };
+const NF = 32, NB = 22, MAXI = [36, 120, 260]; export const P = { uSunK: { value: .12 }, uLit: { value: 1 }, uSlope: { value: 0 } };
 const POSE = /* glsl */`
 #ifndef NFR
 #define NFR 32.
@@ -36,8 +36,8 @@ void main(){
 #ifdef NRM
  { vec3 nm=texture2D(tN,vU).xyz*2.-1.; vec3 dp1=dFdx(vW),dp2=dFdy(vW); vec2 d1=dFdx(vU),d2=dFdy(vU); vec3 a=cross(dp2,n),b=cross(n,dp1); vec3 T=a*d1.x+b*d2.x,Bt=a*d1.y+b*d2.y; float iv=inversesqrt(max(max(dot(T,T),dot(Bt,Bt)),1e-12)); if(cap<.5) n=normalize(T*iv*nm.x*1.1-Bt*iv*nm.y*1.1+n*max(nm.z,.2)); }
 #endif
- vec3 v=normalize(cameraPosition-vW); float up=n.y*.5+.5; vec3 am=uAmb*mix(vec3(.46,.44,.43),vec3(1.04,1.05,1.08),up*up*.65+up*.35); float sd=dot(n,uSunDir); float sk=k.b; vec3 su=uSunC*sunv(vW,vec3(0.))*(max(0.,sd)*(1.-sk*.25)+max(0.,(sd+.4)/1.4)*sk*.3)*uSunK*1.05; float fr=pow(1.-max(dot(n,v),0.),3.); vec3 o=c*(am*uLit+su); o+=uAmb*fr*.10*(1.-shoe)*up; vec3 hv=normalize(v+vec3(.1,1.,.1)); o+=uAmb*(k.b*.05+shoe*.05)*pow(max(dot(n,hv),0.),18.);
- float lm=.34+.66*max(n.y,0.)+.28*max(dot(n,normalize(vec3(v.x,.35,v.z))),0.); o+=c*vec3(1.,.72,.45)*lm*uLamp*.62; o*=mix(.72,1.,smoothstep(.0,.5,vR.y)); gl_FragColor=vec4(air(o,vW,cameraPosition),1.); }`;
+ vec3 v=normalize(cameraPosition-vW); float up=n.y*.5+.5; vec3 am=uAmb*mix(vec3(.46,.44,.43),vec3(1.04,1.05,1.08),up*up*.65+up*.35); float sd=dot(n,uSunDir); float sk=k.b; vec3 su=uSunC*sunv(vW,vec3(0.))*(max(0.,sd)*(1.-sk*.25)+max(0.,(sd+.4)/1.4)*sk*.3)*uSunK*1.05; float fr=pow(1.-max(dot(n,v),0.),3.); float cv=cov(vW); vec3 o=c*(am*uLit*(1.-cv)+vec3(.31,.295,.26)*cv*(.55+.45*up)+su); o+=uAmb*fr*.10*(1.-shoe)*up; vec3 hv=normalize(v+vec3(.1,1.,.1)); o+=uAmb*(k.b*.05+shoe*.05)*pow(max(dot(n,hv),0.),18.);
+ float lm=.34+.66*max(n.y,0.)+.28*max(dot(n,normalize(vec3(v.x,.35,v.z))),0.); o+=c*vec3(1.,.72,.45)*lm*uLamp*.88*pool(vW); o*=mix(.72,1.,smoothstep(.0,.5,vR.y)); gl_FragColor=vec4(air(soft(o),vW,cameraPosition),1.); }`;
 export class People {
   constructor(scene, R, base) { this.scene = scene; this.R = R; this.base = base; this.g = new THREE.Group(); this.g.renderOrder = 4; scene.add(this.g); this.G = {}; this.ready = false; }
   async load(names, onp) {

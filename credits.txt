@@ -9,6 +9,13 @@ terms of use, trimmed, simplified, recoloured and relit. It is provided "as is";
 Road positions
 (c) OpenStreetMap contributors, Open Database Licence, via Overture Maps Foundation.
 
+Runners and spectators
+Bodies, faces and clothes, and the spectators' clapping, cheering and waving: Microsoft Rocketbox avatar library
+https://github.com/microsoft/Microsoft-Rocketbox (licence below), web versions from https://github.com/ch-bas/rocketbox-threejs (MIT).
+Not affiliated with or endorsed by Microsoft.
+Running: motion capture. The data used in this project was obtained from mocap.cs.cmu.edu.
+The database was created with funding from NSF EIA-0196217. BVH conversion by Bruce Hahne.
+
 Field recordings, all CC0, from freesound.org
 AlaskaRobotics 221567, 221568 | toiletrolltube 181278, 179496 | issalcake 115920, 115921 | snakebarney 138114 | Clagnut 149465
 klangfabrik 117773, 117504 | eliasheuninck 29532 | Ryding 94343, 125966 | JohnsonBrandEditing 244310
@@ -17,3 +24,29 @@ keweldog 181132, 182795, 223127 | dwareing 187769 | monotraum 208810 | mariiao2 
 Music and all other sound: made for this project.
 
 Typeface: Instrument Sans, SIL Open Font Licence.
+Lettering on the invented shop signs: free fonts under the SIL Open Font Licence.
+
+----------------------------------------------------------------
+Licence of the Microsoft Rocketbox avatars
+
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

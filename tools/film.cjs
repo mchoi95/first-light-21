@@ -8,7 +8,7 @@
 const fs = require('fs'), path = require('path'); const BAR = 240 / 89, FPS = 30, END = 21097.5;
 // bars, metres at the start (or the end) of the shot, words, when they appear (share of the shot), where she looks [share, sideways, up]
 const SHOTS = [
-  { b: 3, s: 2, c: 'Yanni, this is your half marathon.', at: .12 }, { b: 2, s: 989 }, { b: 2, s: 2150, c: 'First corner.', at: .1 },
+  { b: 3, s: 2.5, c: 'Yanni, this is your half marathon.', at: .12 }, { b: 2, s: 989 }, { b: 2, s: 2150, c: 'First corner.', at: .1 },
   { b: 3, s: 5996, c: 'Stonecutters Bridge. You don’t have to climb it.', at: .34, look: [[0, 0, 0], [.14, 0, 0], [.42, -.92, .03], [.88, -.97, .03], [1, -.86, .02]], near: 1 }, { b: 2, s: 6417, near: 1, c: 'The turn. Every step now is towards the finish.', at: .04 },
   { b: 2, s: 11742, c: 'No satellites down here. Trust your effort.', at: .1 }, { b: 2, s: 13694 }, { b: 2, s: 14915, c: 'And there it is.', at: .1 },
   { b: 2, s: 20083, c: 'One kilometre. Listen to them.', at: .3 }, { b: 2, s: 20660 },

@@ -9,6 +9,8 @@ export class FirstPerson {
   covers() { return !!this.ready; }
   // the street around her has been built
   built(s) { const S = this.street, L = S?.live; return !!L && !S.dirty?.length && [-10, 120, 330].every((d) => L.get(Math.max(0, Math.min(Math.floor((S.tb.end - 1 + 120) / 250), Math.floor((s + d + 120) / 250))))?.done); }
+  // buildings close on both sides: the city behind them cannot be seen
+  walled(s) { const f = (d) => { const z = this.way.zoneAt(s + d); return z.st === 3 || [z.L, z.R].every((q) => q.I.some((i) => i.t === 'front')); }; return f(0) && f(120); }
   bind() { const S = this.street; if (S.shB) { A.uShd.value = S.dt; A.uShB.value.copy(S.shB); } else A.uShB.value.set(0, 0, 0, 0); }
   prep(s, ms) { return this.street.stream(s, ms || 0, !ms); }
   on(v) { if (this.g.visible === v) return; this.g.visible = v; if (v) { this.fresh = true; this.bind(); } else this.dark(); }
@@ -28,7 +30,7 @@ export class FirstPerson {
     const h = W.head(s), ph = this.eyes.strike[0] + (o.beats ?? (this.beat += dt * (o.moving === false ? 0 : 1) / BEAT)); const tw = o.tw || 1, leg = tw > 1 ? Math.pow(tw, -.4) : 1; this.pk.update(dt * tw, v || 0, this.lat, s, leg); P.uSlope.value = W.slope(s);
     const b = this.eyes.bob(ph), k = this.hk = (this.hk || 0) + ((o.head ?? 1) * (o.moving === false ? 0 : 1) - (this.hk || 0)) * (1 - Math.exp(-dt * 5)), base = W.at(s, this.lat, 0), rt = [-Math.cos(h), Math.sin(h)]; const x = base[0] + rt[0] * -b[0] * k * .45, y = base[1] + EYE + b[1] * k * .42, z = base[2] + rt[1] * -b[0] * k * .45;
     const e = 15, ahead = W.at(s + e, this.lat * .8, 0), yaw = Math.atan2(ahead[0] - x, ahead[2] - z), look = { x, y, z, yaw: yaw + (o.yaw || 0), pitch: (ahead[1] - base[1]) / e - .075 + (o.pit || 0) + Math.sin(ph * 4 * Math.PI + .6) * .0032 * k, roll: b[0] * k * .20 };
-    const F = Math.sin(look.yaw), G = Math.cos(look.yaw); this.people.begin(); this.pk.draw(s, x, z, F, G); if (this.across?.near(s)) { this.across.update(dt * tw, v || 0, leg); this.across.draw(s, x, z, F, G); } if (this.across) this.fans.draw(this.t, s, x, z, F, G); this.eyes.show(o.arms !== false); if (o.arms !== false) this.eyes.place(ph, base[0], base[1], base[2], h, o.shake || 0); this.people.end(); return look;
+    const F = Math.sin(look.yaw), G = Math.cos(look.yaw); const Q = this.ql; if (Q) { this.pk.lod = Q.D; this.pk.share = Q.p; if (this.across) this.across.lod = Q.D; } this.people.begin(); this.pk.draw(s, x, z, F, G); if (this.across?.near(s)) { this.across.update(dt * tw, v || 0, leg); this.across.draw(s, x, z, F, G); } if (this.across) this.fans.draw(this.t, s, x, z, F, G, Q ? Q.f : 130, Q ? Q.D : 1); this.eyes.show(o.arms !== false); if (o.arms !== false) this.eyes.place(ph, base[0], base[1], base[2], h, o.shake || 0); this.people.end(); return look;
   }
   pose(cam, q, fov) { cam.position.set(q.x, q.y, q.z); const c = Math.cos(q.pitch); cam.up.set(0, 1, 0); cam.lookAt(q.x + Math.sin(q.yaw) * c, q.y + Math.sin(q.pitch), q.z + Math.cos(q.yaw) * c); cam.rotateZ(q.roll); cam.near = .06; cam.far = 60000; cam.fov = fov; cam.updateProjectionMatrix(); }
 }

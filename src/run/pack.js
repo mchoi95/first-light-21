@@ -19,7 +19,7 @@ export class Pack {
     for (const r of T) { if (!r.on) r.d += (r.v0 - v) * dt; let w = 0; if (r.d < this.back) { r.d += len; w = 1; } else if (r.d > this.front) { r.d -= len; w = 1; } if (w) { const L = this.w.room(s + r.d); r.u = L.l + .6 + R() * (L.r - L.l - 1.2); r.uv = 0; r.on = r.x < this.full(s + r.d) && s + r.d < this.w.total + 34; } }
   }
   // hand the visible ones to the graphics chip
-  draw(s, cx, cz, fx, fz) { const P = this.P, W = this.w; for (const r of this.T) { if (!r.on) continue; const p = W.at(s + r.d, r.u, 0), dx = p[0] - cx, dz = p[2] - cz, z = dx * fx + dz * fz; if (z < -1.2) continue; const D = Math.hypot(dx, dz), l = D < 10 ? 0 : D < 34 ? 1 : 2; P.put(r, l, p[0], p[1], p[2], W.head(s + r.d) - Math.atan2(r.uv, r.v)); } }
+  draw(s, cx, cz, fx, fz) { const P = this.P, W = this.w, q = this.lod || 1, sh = this.share || 1; for (const r of this.T) { if (!r.on || (r.d > 16 && r.x > sh * .92)) continue; const p = W.at(s + r.d, r.u, 0), dx = p[0] - cx, dz = p[2] - cz, z = dx * fx + dz * fz; if (z < -1.2) continue; const D = Math.hypot(dx, dz), l = D < 10 * q ? 0 : D < 34 * q ? 1 : 2; P.put(r, l, p[0], p[1], p[2], W.head(s + r.d) - Math.atan2(r.uv, r.v)); } }
 }
 // The other side of the cones at the U-turn: runners on their way back while she goes out, and still going out once she has turned.
 // They follow the very same course, only further along it or further behind.
@@ -27,5 +27,5 @@ export class Across {
   constructor(people, way, turn, o = {}) { this.P = people; this.w = way; this.R = seeded(o.seed || 991); this.turn = turn; this.A = [turn - 600, turn - 5]; this.B = [turn + 5, turn + 600]; this.T = folk(people, o.n || 190, o.v || 2.97, this.R); this.T.forEach((r, i) => { const Z = i % 2 ? this.B : this.A; r.z = Z; r.s = Z[0] + this.R() * (Z[1] - Z[0]); r.f = .06 + this.R() * .88; }); }
   near(s) { return s > this.turn - 760 && s < this.turn + 660; }
   update(dt, v, leg = 1) { for (const r of this.T) { const w = this.w, L = w.lane(r.s), u = r.u = L.l + .5 + r.f * (L.r - L.l - 1) + Math.sin(r.w += dt * .3) * .25, sp = v > .1 ? r.q * v : 0; r.s += sp * dt; r.ph = (r.ph + sp * Math.max(.5, Math.min(1.7, 1 - w.k(r.s) * u)) * dt * leg / r.st) % 1; if (r.s > r.z[1]) r.s = r.z[0]; } }
-  draw(s, cx, cz, fx, fz) { const W = this.w; for (const r of this.T) { if (r.z === this.B ? r.s < s + 126 : r.s > s - 9) continue; const p = W.at(r.s, r.u, 0), dx = p[0] - cx, dz = p[2] - cz, z = dx * fx + dz * fz, D = Math.hypot(dx, dz); if (z < -1.2 || D > 170) continue; this.P.put(r, D < 9 ? 0 : D < 34 ? 1 : 2, p[0], p[1], p[2], W.head(r.s)); } }
+  draw(s, cx, cz, fx, fz) { const W = this.w; for (const r of this.T) { if (r.z === this.B ? r.s < s + 126 : r.s > s - 9) continue; const p = W.at(r.s, r.u, 0), dx = p[0] - cx, dz = p[2] - cz, z = dx * fx + dz * fz, D = Math.hypot(dx, dz); if (z < -1.2 || D > 170) continue; this.P.put(r, D < 9 * (this.lod || 1) ? 0 : D < 34 * (this.lod || 1) ? 1 : 2, p[0], p[1], p[2], W.head(r.s)); } }
 }

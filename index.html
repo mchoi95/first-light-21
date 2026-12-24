@@ -28,7 +28,7 @@
     <div class="row"><span id="lg">Goal</span><small class="avg"></small><div class="step"><button type="button" data-goal="-30" aria-label="30 seconds faster">−</button><output class="goal" aria-labelledby="lg">1:58:30</output><button type="button" data-goal="30" aria-label="30 seconds slower">+</button></div></div>
     <div class="row"><span>Line colour</span><div class="sw" role="radiogroup" aria-label="Line colour"></div></div>
     <button id="bGo" class="go" disabled><i id="goP"></i><span id="goT">Building the city…</span></button>
-    <div class="lns"><button type="button" class="ln pcs">Pace per km</button><button type="button" class="ln bBr" disabled>Fly over the bridge</button></div>
+    <div class="lns"><button type="button" class="ln pcs">Pace per km</button><button type="button" class="ln bBr" disabled>Bonus: Stonecutters Bridge</button></div>
   </form>
 </section>
 
@@ -49,7 +49,7 @@
 
 <section id="fin" class="sheet" aria-label="Finished">
   <p class="over" id="fO"></p><h2 id="fT"></h2><p id="fL"></p>
-  <button id="bAgain" class="go">Run it again</button><div class="acts"><button class="b2 pcs">Pace per km</button><button class="b2 bBr" disabled>Fly the bridge</button></div>
+  <button id="bAgain" class="go">Run it again</button><div class="acts"><button class="b2 pcs">Pace per km</button><button class="b2 bBr" disabled>Bonus: the bridge</button></div>
 </section>
 <dialog id="menu"><header><h2>Your race</h2><button class="ic x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
   <div class="row"><span id="lg2">Goal</span><div class="step"><button type="button" data-goal="-30" aria-label="30 seconds faster">−</button><output class="goal" aria-labelledby="lg2">1:58:30</output><button type="button" data-goal="30" aria-label="30 seconds slower">+</button></div><small class="avg"></small></div>
@@ -57,8 +57,8 @@
   <div class="row"><label for="cHd">Head movement while running</label><input type="checkbox" role="switch" id="cHd" checked></div>
   <div class="row"><span>Line colour</span><div class="sw" role="radiogroup" aria-label="Line colour"></div></div>
   <button class="b2 wide pcs">Pace for every kilometre</button>
-  <h3>About the numbers</h3><p class="note">The route follows the official 2027 half marathon map. Heights at each kilometre are read from the organiser’s 2026 course profile, so they are correct to about 1 m. Heights in between, marked “about”, the climb total and the pace changes on hills are estimates. The line itself sits on the surveyed road. Crowds, gantries and the inside of the tunnel are imagined.</p>
-  <h3>About the watch</h3><p class="note">Time, distance, lap pace, average pace and current pace come from your pacing plan at the spot you have reached. <b>Heart rate and cadence are examples, not your data.</b> Heart rate follows a typical half marathon effort with an assumed maximum of 190. Cadence is 176 because that is the beat your footsteps land on here. In the tunnel a real watch loses its satellites, so current pace wanders there on purpose.</p>
+  <h3>About the numbers</h3><p class="note">The route follows the official 2027 half marathon map. Heights at each kilometre are read from the organiser’s 2026 course profile, so they are correct to about 1 m. Heights in between, marked “about”, the climb total and the pace changes on hills are estimates. The short Marsh Road flyover near 20 km is not in that profile, so the climb total leaves it out.</p><p class="note">The line sits on the surveyed road, and the buildings and bridges stand where the survey puts them. Which lanes are open on the day is a best guess. The runners, crowds, barriers, drinks tables, shop names, sign boards, port cranes, the inside of the tunnel and the finish area are imagined.</p>
+  <h3>About the watch</h3><p class="note">Time, distance, lap pace, average pace and current pace come from your pacing plan at the spot you have reached. <b>Heart rate and cadence are examples, not your data.</b> Heart rate follows an example race effort: up in the first few minutes, then mostly zone 4. Cadence is 178 steps a minute, the beat your footsteps land on here. In the tunnel a real watch loses its satellites, so current pace wanders there on purpose.</p>
   <h3>Street photos</h3><p class="note">Paste a free Mapillary token to see street photos inside this page. It stays on this phone.</p><div class="tok"><input id="tok" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="MLY|…" aria-label="Mapillary token"><button id="bTok" class="b2">Save</button></div><p class="note" id="tokS"></p>
   <h3>Credits</h3><p class="note">3D city: 3D Visualisation Map © The Government of the Hong Kong Special Administrative Region, from the Lands Department through the <a href="https://portal.csdi.gov.hk" target="_blank" rel="noopener">CSDI Portal</a>. The Government owns the intellectual property in it. It is shown here trimmed, recoloured and relit. Road positions © OpenStreetMap contributors, via Overture Maps. Runners and spectators are built from the <a href="https://github.com/microsoft/Microsoft-Rocketbox" target="_blank" rel="noopener">Microsoft Rocketbox</a> avatars (MIT licence), through <a href="https://github.com/ch-bas/rocketbox-threejs" target="_blank" rel="noopener">rocketbox-threejs</a>. Their running is motion capture: the data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. The music was written for this. Field recordings are CC0, by the people listed <a href="credits.txt" target="_blank">here</a>.</p>
 </dialog>

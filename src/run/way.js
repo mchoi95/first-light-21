@@ -96,10 +96,15 @@ const zones = (Z, end) => Z.map((z, i) => ({ a: z[0], b: Z[i + 1]?.[0] ?? end, L
 export const ZONES = zones(Z, 21150);
 // building fronts: from, to, side, nearest and furthest believable front, gap beyond, least height, use only the walls above the trees
 export const FRONTS = [[0, 370, 1, 18.6, 20, 24, 14, 1], [370, 2150, -1, 9.3, 11.6, 15, 14], [370, 2160, 1, 18.9, 21, 27, 14], [2200, 2562, -1, 11.4, 14, 22, 14], [2200, 2562, 1, 14.4, 18, 22, 14], [2600, 2930, 1, 9.4, 13, 18, 12], [20004, 20112, -1, 10.4, 12.6, 16, 16], [20004, 20112, 1, 10.6, 12.6, 16, 16], [20146, 20640, -1, 16.4, 20.4, 27, 14], [20146, 20640, 1, 10.2, 13, 21, 14], [20646, 20792, -1, 18, 20.4, 27, 14], [20646, 20792, 1, 11, 14.6, 21, 14], [20846, 20902, -1, 5.8, 8, 11, 14], [20846, 20902, 1, 6.6, 9, 12, 14]];
-export const LOTS = [{ side: -1, a: 46, b: 264, fr: 18.2, h: 7.6, low: 1 }, { side: 1, a: 2185, b: 2204, fr: 15.6, h: 16.4, low: 1 }]; // the low arcade along Kowloon Park, the foot of the corner tower in Mong Kok
+export const LOTS = [{ side: -1, a: 46, b: 264, fr: 18.2, h: 7.6, low: 1 }, { side: 1, a: 2185, b: 2204, fr: 15.6, h: 16.4, low: 1 },
+  // Hennessy Road, seen from Marsh Road: the far side straight ahead, and the inner corner
+  ...[[20086, 20101, 52, 1], [20101, 20116, 66, 4], [20116, 20131, 58, 0], [20131, 20146, 70, 3]].map(([a, b, h, st]) => ({ side: 1, s0: 20146, near: 20098, a, b, fr: 13, up: 13, h, st })), { side: -1, s0: 20146, a: 20118, b: 20132, fr: 16.4, up: 14, h: 61, st: 5 }, { side: -1, s0: 20146, a: 20132, b: 20146, fr: 16.4, up: 14, h: 61, st: 5 }]; // the low arcade along Kowloon Park, the foot of the corner tower in Mong Kok
 // buildings wrapped in green site netting, white hoarding round the foot: Site 3 and its neighbour on the Central waterfront, still going up in
 // the survey. side, from, to, front, back, height
 export const SITE = [[1, 16209, 16277, 18.4, 48, 44], [-1, 17396, 17522, 9.2, 45, 44], [1, 17470, 17534, 8.4, 48, 44]];
+// lumps in the photo model beside the road (blurred trees, lamp posts, loose scraps): nothing above road level is kept here.
+// side, from, to, nearest, furthest
+export const CLEAR = [[1, 5996, 6330, 4.4, 42], [1, 16208, 16278, 7, 18.2], [1, 16278, 16345, 7, 40], [-1, 17328, 17396, 6, 42]];
 // everything that crosses overhead. s, width along the road, clear height, kind, how far it is turned (degrees), from u, to u
 export const OVER = [
   [1034, 9, 8.6, 'fly', 0], [2489, 4, 8.4, 'foot', 0], [2507, 8, 11, 'fly', 0], [2875, 11, 7.6, 'fly', 28, -34, 16], [3100, 6, 9, 'white', -20], [3372, 6, 13.5, 'foot', 42], [3580, 13, 6.6, 'fly', 8], [3610, 22, 7.4, 'fly', 14, -40, 14],
@@ -119,7 +124,7 @@ export const BOARD = [[3985, 0, -1], [5776, 0, -1], [6060, 1, 1], [6300, 1, 1], 
 export const DEN = [[-20, 1], [260, 1], [420, .62], [980, .8], [1100, .6], [2100, .6], [2250, .8], [2500, .4], [2900, .2], [3200, .10], [3700, .04], [4100, 0], [15900, 0], [16100, .08], [16900, .16], [17300, .14], [17620, .24], [18740, .3], [18950, .34], [19090, .3], [19680, .4], [19790, 0], [20034, 0], [20044, .7], [20160, .85], [20600, 1], [21400, 1]];
 export const den = (s) => lerp(DEN, s)[1];
 // everything one course needs. The race itself, and the bonus run over Stonecutters Bridge
-export const RACE = { id: 'race', LANE, ZONES, FRONTS, LOTS, SITE, OVER, COVER, DECK, GANTRY, PLATE, BOARD, DRINK, DEN, tin: T_IN, tout: T_OUT, turn: 6432, end: 21150 };
+export const RACE = { id: 'race', LANE, ZONES, FRONTS, LOTS, SITE, CLEAR, OVER, COVER, DECK, GANTRY, PLATE, BOARD, DRINK, DEN, tin: T_IN, tout: T_OUT, turn: 6432, end: 21150 };
 export const BRIDGE = { id: 'bridge', LANE: [[1200, -12, 7.6], [1480, -11.8, 7.2], [1580, -11.6, 6.4], [1800, -8.6, 5.7], [1840, -8, 6.1], [3190, -8, 6.1], [3260, -9, 6.6], [4076, -6, 4]], ZONES: zones([[-120, 'P', 'P', 1], [1808, 'B c2.8 B X', 'B c.3 X', 1], [3236, 'P', 'P', 1]], 4200), FRONTS: [], LOTS: [], SITE: [], OVER: [], COVER: [], DECK: [], GANTRY: [], PLATE: [], BOARD: [], DRINK: [], DEN: [[0, 0], [1e5, 0]], tin: 1e9, tout: 1e9, turn: 1e9, end: 4060 };
 export class Way {
   constructor(line, total, tb = RACE) {

@@ -3,7 +3,7 @@
 import * as THREE from 'three'; import { MeshoptDecoder } from 'meshoptimizer/decoder'; import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js'; import { A, AIR, LIT, SEA } from './look.js'; import { cut } from '../run/bridge.js';
 const VS = 'varying vec2 vU; varying highp vec3 vW; void main(){ vU=uv; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }';
 const MX = -7600, MY = -4800, MS = 20, MW = 660, MH = 560;      // where detail has replaced the backdrop: 20 m squares
-const FS = AIR + LIT + `uniform sampler2D map; varying vec2 vU; varying highp vec3 vW; uniform sampler2D uSet;
+const FS = AIR + LIT + `uniform float uFloor; uniform sampler2D map; varying vec2 vU; varying highp vec3 vW; uniform sampler2D uSet;
 #ifdef BASE
 uniform sampler2D uMask; uniform float uDrop;
 #endif
@@ -12,7 +12,7 @@ uniform float uIn;
 #endif
 void main(){
  // the hand-built street takes over here in the first-person view
- if(uSetB.z>0.){ vec2 b=(vec2(vW.x,-vW.z)-uSetB.xy)/uSetB.zw; if(b.x>0.&&b.y>0.&&b.x<1.&&b.y<1.&&texture2D(uSet,b).r>.5) discard; }
+ if(uSetB.z>0.){ vec2 b=(vec2(vW.x,-vW.z)-uSetB.xy)/uSetB.zw; if(b.x>0.&&b.y>0.&&b.x<1.&&b.y<1.){ float m=texture2D(uSet,b).r; if(m>.5||(m>.2&&vW.y>uFloor)) discard; } }
 #ifdef BASE
  vec2 m=vec2((vW.x-(${MX.toFixed(1)}))/${(MS * MW).toFixed(1)},(-vW.z-(${MY.toFixed(1)}))/${(MS * MH).toFixed(1)}); if(m.x>0.&&m.y>0.&&m.x<1.&&m.y<1.&&texture2D(uMask,m).r>.5) discard;
 #endif

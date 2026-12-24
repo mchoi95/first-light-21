@@ -148,4 +148,7 @@ for g in 'MF':
     q=np.array(qs);q*=np.where(q[...,3:]<0,-1,1);np.savez(f'{OUT}/{g}.npz',q=q,root=np.array(rs),J=SK[g])
     (np.round(q*32767).astype('<i2')).tofile(f'{OUT}/{g}.q.bin');np.array(rs,'<f4').tofile(f'{OUT}/{g}.r.bin')
     meta['clips'][g]=m;meta['joints'][g]=SK[g].round(5).tolist()
+def palm(n):
+    j=json.load(open(f'{RAW}/{n}.mid/j.json'));W={x['name']:np.array(x['world']).reshape(4,4).T[:3,3] for x in j['nodes']};h=W['Bip01 L Hand'];v=np.cross(W['Bip01 L Finger1']-h,W['Bip01 L Finger4']-h);return (v/np.linalg.norm(v)).round(4).tolist()
+meta['palm']=dict(M=palm('Sports_Male_04'),F=palm('Sports_Female_01'))
 json.dump(meta,open(f'{OUT}/anim.json','w'),separators=(',',':'))

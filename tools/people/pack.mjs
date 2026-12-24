@@ -1,7 +1,7 @@
 // node pack.mjs <kit dir> <clips dir> <public/people>   needs TOKTX. Three levels of detail share one vertex buffer.
 import fs from 'node:fs'; import { execFileSync } from 'node:child_process'; import { MeshoptSimplifier as MS, MeshoptEncoder as ME } from 'meshoptimizer'; import sharp from 'sharp';
 const [, , K, C, O, ...only] = process.argv; await MS.ready; await ME.ready; fs.mkdirSync(O, { recursive: true }); const out = {}; const rd = (p, T) => { const b = fs.readFileSync(p); return new T(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); };
-for (const n of only.length ? only : fs.readdirSync(K).filter((x) => /^[mfs]\d+$/.test(x)).sort()) {
+for (const n of only.length ? only : fs.readdirSync(K).filter((x) => /^[mfsy]\d+$/.test(x)).sort()) {
   const d = `${K}/${n}/`, V = rd(d + 'V.bin', Float32Array), N = rd(d + 'N.bin', Float32Array), U = rd(d + 'U.bin', Float32Array), B = rd(d + 'B.bin', Uint8Array), W = rd(d + 'W.bin', Float32Array), I = rd(d + 'I.bin', Uint32Array), P = rd(d + 'P.bin', Uint8Array), nv = V.length / 3;
   const at = new Float32Array(nv * 5); for (let i = 0; i < nv; i++) { at.set([N[3 * i], N[3 * i + 1], N[3 * i + 2], U[2 * i], U[2 * i + 1]], i * 5); }
   const lod = [I]; for (const [t, e, w] of [[1700, .03, .25], [720, .08, .06]]) { const [r, er] = MS.simplifyWithAttributes(I, V, 3, at, 5, [w, w, w, w * 2.4, w * 2.4], null, t * 3, e, w > .1 ? ['Prune'] : []); lod.push(r); }

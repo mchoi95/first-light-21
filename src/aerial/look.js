@@ -2,7 +2,7 @@
 // The morning is the base look; dawn is only colour and light laid over the same city.
 import * as THREE from 'three';
 export const SEA = 2.15; const V = (v) => ({ value: v }), C = (...a) => new THREE.Color(...a);
-export const A = { uTime: V(0), uHaze: V(C()), uHazeSun: V(C()), uTop: V(C()), uMid: V(C()), uAmb: V(C(1, 1, 1)), uSea: V(C()), uCloud: V(C()), uSunDir: V(new THREE.Vector3()), uSunC: V(C()), uDens: V(.000135), uNight: V(0), uLamp: V(0), uGrade: V(new THREE.Vector4(.76, 1.17, .035, 0)), uRes: V(new THREE.Vector2(1, 1)) };
+export const A = { uTime: V(0), uHaze: V(C()), uHazeSun: V(C()), uTop: V(C()), uMid: V(C()), uAmb: V(C(1, 1, 1)), uSea: V(C()), uCloud: V(C()), uSunDir: V(new THREE.Vector3()), uSunC: V(C()), uDens: V(.000135), uNight: V(0), uLamp: V(0), uGrade: V(new THREE.Vector4(.76, 1.17, .035, 0)), uRes: V(new THREE.Vector2(1, 1)), uSet: V(null), uSetB: V(new THREE.Vector4(0, 0, 0, 0)) }; { const t = new THREE.DataTexture(new Uint8Array(4), 1, 1, THREE.RedFormat); t.needsUpdate = true; A.uSet.value = t; }
 // minute of day: haze, haze towards the sun, zenith, middle sky, light on the city, sea body, cloud, sun glint, night, lamps
 const K = [
   [330, [.115, .125, .195], [.150, .135, .200], [.020, .030, .080], [.050, .068, .140], [.150, .185, .330], [.030, .055, .095], [.10, .12, .20], [0, 0, 0], 1, 1],

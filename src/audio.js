@@ -51,6 +51,8 @@ export class Sound {
   drop(k) { const v = this.n[k]; if (v) { try { v.s.stop(this.now()); } catch {} v.g.disconnect(); delete this.n[k]; } delete this.buf[k]; }
   shot(k, at, g = 1, bus = this.fx) { const b = this.buf[k]; if (!b) return; const s = this.ctx.createBufferSource(), n = this.ctx.createGain(); s.buffer = b; n.gain.value = g; s.connect(n).connect(bus); s.start(at); return { s, n }; }
   cue(k) { const b = this.buf.oneshots, c = SHOTS[k]; if (!b) return; const s = this.ctx.createBufferSource(), g = this.ctx.createGain(); s.buffer = b; g.gain.value = c[2]; s.connect(g).connect(this.fx); s.start(this.now() + .02, c[0], c[1]); }
+  // beats of the score since it began, as heard right now: one beat is one stride
+  beats() { return (this.now() - (this.ctx.outputLatency || 0) - this.t0) / BEAT; }
   finish() { if (!this.ctx) return; const n = this.now(), k = Math.ceil((n + .04 - this.t0) / (BEAT / 2)), at = this.t0 + k * BEAT / 2; this.finAt = at; this.fv = this.shot('finale', at, 1.1, this.mus); }
   levels(o) {
     const L = {}; if (o.mode === 'intro') { L.padA = .55; L.pianoA = .6; } else if (o.mode === 'bridge') { const u = o.br; L.padB = cv([[0, .3], [8, .8], [60, .7]], u); L.arpB = cv([[4, 0], [12, .6], [60, .5]], u); L.leadB = cv([[14, 0], [20, .5], [38, .75], [58, .5]], u); L.choirB = cv([[16, 0], [28, .7], [40, .6], [60, .3]], u); L.bassB = cv([[10, 0], [13, .6], [60, .6]], u); L.drums2 = cv([[30, 0], [34, .5], [56, .5], [60, 0]], u); }

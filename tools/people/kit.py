@@ -84,6 +84,7 @@ def cap(head,g):
             for r in(0,1): p=(i-1)*3+r;bi+=[(p,p+3,p+1),(p+1,p+3,p+4),(p,p+1,p+3),(p+1,p+4,p+3)]
     return np.r_[v,np.array(br)],np.r_[n,np.array(bn)/1.0198],np.r_[s,np.array(bi)+len(v)]
 SPEC=dict(
+ y1=dict(g='F',top=('Sports_Female_02',[6,7,9,10]),num='',arms=1),
  m1=dict(g='M',top=('Sports_Male_04',[0,1,3,4,6,7,8]),bot=('Sports_Male_04',[2,5]),leg=('Sports_Male_04',[9,12]),shoe=('Sports_Male_04',[15,16,17,18]),head='Sports_Male_04',hair=(.16,.13,.12),num='21847'),
  m2=dict(g='M',top=('Male_Adult_16',[8,9,10,11,12]),bot=('Sports_Male_04',[2,5]),leg=('Sports_Male_04',[9,12]),shoe=('Sports_Male_04',[15,16,17,18]),head='Male_Adult_10',hair=(.10,.09,.09),num='20316'),
  m3=dict(g='M',top=('Male_Adult_16',[8,9,10,11,12]),leg=('Sports_Male_01',[2,6]),tight=.60,shoe=('Sports_Male_04',[15,16,17,18]),head='Male_Adult_09',hair=(.10,.09,.09),cap=1,num='23590'),
@@ -143,7 +144,7 @@ def build(name,s):
             r=np.abs(x);t=h&~cloth&(r>.27 if g=='F' else r>.29)&(r<(.515 if g=='F' else .565))
             for q in range(3): c[...,q]=np.where(t,.68*np.clip(1+(L/np.maximum(gf(L,18),.05)-1)*.5,.8,1.2),c[...,q])
             tint[t]=[0,1,0]
-        if part=='top':
+        if part=='top' and s['num']:
             im=bib(s['num']);cy=1.12 if g=='M' else 1.075;hw,hh=(.118,.092) if g=='M' else (.108,.084);bx=(x+hw)/(2*hw);by=(cy+hh-y)/(2*hh);t=h&(pos[...,5]>.25)&(bx>0)&(bx<1)&(by>0)&(by<1)
             px=im[np.clip((by*400).astype(int),0,399),np.clip((bx*512).astype(int),0,511)];c[...,:3]=np.where(t[...,None],px*np.clip(.55+.45*L/np.maximum(gf(L,20),.05),.8,1.08)[...,None],c[...,:3]);tint[t]=0
         if part=='shoe': c[...,:3]=np.clip(lum(c)[...,None]*.45+c[...,:3]*.55,0,1)
@@ -156,37 +157,38 @@ def build(name,s):
             if 'bot' in s: k=np.maximum(k,np.clip((V[:,1]-(.785 if g=='F' else .60))/.02,0,1)*.014)
             V-=p['N']*k[:,None]
         add(p,V,p['U']*[1,.5],1 if part=='shoe' else 0)
-    # head
-    H=pick(s['head'],'head');V=H['V'];l=H['l'];kill=[]
-    for q in np.unique(l):
-        v=V[l==q];e=v.max(0)-v.min(0)
-        if len(v)<100 and e[1]<.05 and v[:,2].min()>-.03 and np.abs(v[:,0]).max()<.045 and v[:,1].max()<(1.64 if g=='M' else 1.575): kill.append(q)
-    H=pick(s['head'],'head',no=kill);HC=np.array(s['hair'])
-    pos,h=raster(H['U'],H['I'],np.c_[V,H['N']],S);c=H['img']['col'].copy();u_=np.arange(S)/S;eye=(np.arange(S)[None,:]<S*.36)&(np.arange(S)[:,None]>S*.60)
-    sk=isskin(c)&h&~eye;q=sk&(lum(c)>.4);m=c[q][:,:3].mean(0);sat=(c[...,:3].max(-1)-c[...,:3].min(-1));L=lum(c)
-    bl=s['head'] in('Male_Adult_16','Female_Adult_17','Female_Adult_01')
-    face=np.clip((pos[...,2]-(.055 if g=='M' else -.005))/.03,0,1)*np.clip(((1.735 if g=='M' else 1.665)-pos[...,1])/.02,0,1)
-    neck=np.clip(((1.60 if g=='M' else 1.535)-pos[...,1])/.02,0,1)*np.clip((pos[...,2]+(.10 if g=='M' else .125))/.015,0,1)
-    if bl: hair=1-np.maximum(face,neck);ear=(np.abs(pos[...,0])>(.072 if g=='M' else .066))&(pos[...,1]<(1.70 if g=='M' else 1.63))&(L>.5)&(c[...,0]>c[...,1]*1.12);hair=np.where(ear,hair*.2,hair)
-    else: hair=np.clip((.42-L)/.14,0,1)*(1-face*np.clip((L-.2)*5,0,1))
-    hair=np.where(eye,0,hair)*h;hl=np.clip(L/np.maximum(gf(L*(hair>.5),24)/np.maximum(gf((hair>.5).astype('f4'),24),1e-2),.03),.4,2.1)
-    sc=np.clip(c[...,:3]/m*REF,0,1);c[...,:3]=np.where(eye[...,None],c[...,:3],sc*(1-hair[...,None])+HC*hl[...,None]*hair[...,None])
-    tint=np.zeros((S,S,3),'f4');tint[...,2]=np.where(eye,0,1-hair)*h
-    f=lambda a,w:np.asarray(Image.fromarray((np.clip(a,0,1)*255).astype('u1')).resize((w,1024),Image.LANCZOS)).astype('f4')/255
-    def dil(a,hh): i=edt(~hh,return_distances=False,return_indices=True);return a[i[0],i[1]]
-    col[1024:,:700,:3]=f(dil(c[...,:3],h),700);nor[1024:,:700]=f(dil(H['img']['nor'],h),700);msk[1024:,:700]=f(dil(tint,h),700);hit[1024:,:700]=1
-    add(H,V,H['U']*[700/1024,.5]+[0,.5],0)
-    hp=[x for x in load(s['head']) if x['kind']=='opacity']
-    if hp:
-        O=hp[0];v=O['V'];L=lum(O['img']['col']);a=O['img']['col'][...,3];t=v[O['I']].mean(1);keep=~((t[:,2]>(.05 if g=='M' else .02))&(t[:,1]>(1.63 if g=='M' else 1.56))&(t[:,1]<(1.72 if g=='M' else 1.65)))
-        O=dict(O,I=O['I'][keep]);m=(a>.5);hl=np.clip(L/max(L[m].mean(),.03),.4,2.0);o=np.zeros((S,S,4),'f4');o[...,:3]=HC*hl[...,None];o[...,3]=a
-        oo=f(o,320);col[1024:,704:]=oo;hit[1024:,704:]=1
-        if len(O['I']): add(O,v,O['U']*[320/1024,.5]+[704/1024,.5],0)
-    col[:,:704,3]=1;col[:1024,:,3]=1
-    # small neutral cloth patch for caps (unused corner of the head sheet)
-    cx,cy=560,2000;col[cy-20:cy+20,cx-20:cx+20]=[.74,.74,.74,1];msk[cy-20:cy+20,cx-20:cx+20]=0;nor[cy-20:cy+20,cx-20:cx+20]=[.5,.5,1]
-    if s.get('cap'):
-        v,n,i=cap(pick(s['head'],'head',[l[np.argmax(V[:,1])]]),g);k=len(v);add({},v,np.tile([cx/1024,cy/2048],(k,1)),2,n,np.tile([5,0,0,0],(k,1)),np.tile([1.,0,0,0],(k,1)),i)
+    if 'head' in s:
+     # head
+     H=pick(s['head'],'head');V=H['V'];l=H['l'];kill=[]
+     for q in np.unique(l):
+         v=V[l==q];e=v.max(0)-v.min(0)
+         if len(v)<100 and e[1]<.05 and v[:,2].min()>-.03 and np.abs(v[:,0]).max()<.045 and v[:,1].max()<(1.64 if g=='M' else 1.575): kill.append(q)
+     H=pick(s['head'],'head',no=kill);HC=np.array(s['hair'])
+     pos,h=raster(H['U'],H['I'],np.c_[V,H['N']],S);c=H['img']['col'].copy();u_=np.arange(S)/S;eye=(np.arange(S)[None,:]<S*.36)&(np.arange(S)[:,None]>S*.60)
+     sk=isskin(c)&h&~eye;q=sk&(lum(c)>.4);m=c[q][:,:3].mean(0);sat=(c[...,:3].max(-1)-c[...,:3].min(-1));L=lum(c)
+     bl=s['head'] in('Male_Adult_16','Female_Adult_17','Female_Adult_01')
+     face=np.clip((pos[...,2]-(.055 if g=='M' else -.005))/.03,0,1)*np.clip(((1.735 if g=='M' else 1.665)-pos[...,1])/.02,0,1)
+     neck=np.clip(((1.60 if g=='M' else 1.535)-pos[...,1])/.02,0,1)*np.clip((pos[...,2]+(.10 if g=='M' else .125))/.015,0,1)
+     if bl: hair=1-np.maximum(face,neck);ear=(np.abs(pos[...,0])>(.072 if g=='M' else .066))&(pos[...,1]<(1.70 if g=='M' else 1.63))&(L>.5)&(c[...,0]>c[...,1]*1.12);hair=np.where(ear,hair*.2,hair)
+     else: hair=np.clip((.42-L)/.14,0,1)*(1-face*np.clip((L-.2)*5,0,1))
+     hair=np.where(eye,0,hair)*h;hl=np.clip(L/np.maximum(gf(L*(hair>.5),24)/np.maximum(gf((hair>.5).astype('f4'),24),1e-2),.03),.4,2.1)
+     sc=np.clip(c[...,:3]/m*REF,0,1);c[...,:3]=np.where(eye[...,None],c[...,:3],sc*(1-hair[...,None])+HC*hl[...,None]*hair[...,None])
+     tint=np.zeros((S,S,3),'f4');tint[...,2]=np.where(eye,0,1-hair)*h
+     f=lambda a,w:np.asarray(Image.fromarray((np.clip(a,0,1)*255).astype('u1')).resize((w,1024),Image.LANCZOS)).astype('f4')/255
+     def dil(a,hh): i=edt(~hh,return_distances=False,return_indices=True);return a[i[0],i[1]]
+     col[1024:,:700,:3]=f(dil(c[...,:3],h),700);nor[1024:,:700]=f(dil(H['img']['nor'],h),700);msk[1024:,:700]=f(dil(tint,h),700);hit[1024:,:700]=1
+     add(H,V,H['U']*[700/1024,.5]+[0,.5],0)
+     hp=[x for x in load(s['head']) if x['kind']=='opacity']
+     if hp:
+         O=hp[0];v=O['V'];L=lum(O['img']['col']);a=O['img']['col'][...,3];t=v[O['I']].mean(1);keep=~((t[:,2]>(.05 if g=='M' else .02))&(t[:,1]>(1.63 if g=='M' else 1.56))&(t[:,1]<(1.72 if g=='M' else 1.65)))
+         O=dict(O,I=O['I'][keep]);m=(a>.5);hl=np.clip(L/max(L[m].mean(),.03),.4,2.0);o=np.zeros((S,S,4),'f4');o[...,:3]=HC*hl[...,None];o[...,3]=a
+         oo=f(o,320);col[1024:,704:]=oo;hit[1024:,704:]=1
+         if len(O['I']): add(O,v,O['U']*[320/1024,.5]+[704/1024,.5],0)
+     col[:,:704,3]=1;col[:1024,:,3]=1
+     # small neutral cloth patch for caps (unused corner of the head sheet)
+     cx,cy=560,2000;col[cy-20:cy+20,cx-20:cx+20]=[.74,.74,.74,1];msk[cy-20:cy+20,cx-20:cx+20]=0;nor[cy-20:cy+20,cx-20:cx+20]=[.5,.5,1]
+     if s.get('cap'):
+         v,n,i=cap(pick(s['head'],'head',[l[np.argmax(V[:,1])]]),g);k=len(v);add({},v,np.tile([cx/1024,cy/2048],(k,1)),2,n,np.tile([5,0,0,0],(k,1)),np.tile([1.,0,0,0],(k,1)),i)
     # bleed colours outside the islands
     i=edt(~hit,return_distances=False,return_indices=True);col[...,:3]=col[...,:3][i[0],i[1]];nor=nor[i[0],i[1]];msk=msk[i[0],i[1]]
     V,N,U,Bn,W,I,P=[np.concatenate(a) for a in(MV,MN,MU,MB,MW,MI,MP)]

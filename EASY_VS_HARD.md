@@ -104,7 +104,7 @@ Changing the goal time, the start time, line colours, and the wording of tips. T
 
 ## Data use
 
-- Opening the page downloads about 45 MB. Running the whole course downloads up to about 300 MB of city, streamed as she moves. Use Wi-Fi the first time.
+- Opening the page downloads about 46 MB, and the first streets about 55 MB more in the first seconds of the run. Running the whole course downloads up to about 340 MB in total, streamed as she moves. Use Wi-Fi the first time.
 - Busy views draw up to about 2.7 million triangles.
 
 ## What was tested

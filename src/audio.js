@@ -1,35 +1,36 @@
-// Adaptive score and soundscape. All music loops share one clock, and every footstep lands on it (88 BPM, 176 steps a minute).
+// Adaptive score and soundscape. All music loops share one clock, and every footstep lands on it (89 beats, 178 steps a minute).
+// The score was written at 88 beats a minute and is played a shade faster, so that it keeps her own step.
 import { T_IN, T_OUT } from './aerial/tunnel.js'; import { journeyV } from './aerial/rig.js';
-export const BEAT = 60 / 88, LOOP = 32 * BEAT, PRE = .175; const HALF = 21097.5;
+export const BPM = 89, BEAT = 60 / BPM, RATE = BPM / 88, LOOP = 32 * BEAT, PRE = .175; const HALF = 21097.5;
 const cv = (P, s) => { if (s <= P[0][0]) return P[0][1]; for (let i = 1; i < P.length; i++) if (s <= P[i][0]) { const a = P[i - 1], b = P[i]; return a[1] + (b[1] - a[1]) * (s - a[0]) / (b[0] - a[0]); } return P[P.length - 1][1]; };
 // level of each music layer against distance
 const M = {
-  padA: [[0, .7], [5700, .8], [5900, 1], [6500, 1], [7000, .8], [11300, .8], [11520, 0], [14039, 0], [15600, 0], [16100, .75], [18600, .8], [19300, .0]],
-  pianoA: [[0, .5], [60, .15], [420, .1], [900, .75], [2100, .8], [2300, .35], [3300, .7], [5300, .6], [5700, .9], [6500, 1], [6800, .5], [8300, .5], [9000, .95], [10400, .9], [10900, .6], [11400, .5], [11560, 0], [15800, 0], [16300, .8], [17000, 1], [18500, .9], [19100, .4], [19400, 0]],
-  arpA: [[0, 0], [40, .55], [2150, .75], [5600, .7], [5800, .16], [6450, .2], [6650, .75], [11400, .8], [11520, 0], [12950, 0], [13300, .22], [13950, .6], [14038, .7], [14041, 0], [16000, 0], [16400, .5], [17000, .4], [18500, .7], [19300, 0]],
-  bassA: [[0, 0], [380, 0], [430, .7], [5640, .8], [5720, 0], [6480, 0], [6560, .8], [11440, .8], [11500, 0], [15900, 0], [16100, .7], [17000, .55], [17700, .75], [19200, .8], [19300, 0]],
-  drums1: [[0, 0], [70, .5], [430, .8], [5640, .85], [5720, 0], [6480, 0], [6560, .85], [11440, .8], [11500, 0], [15900, 0], [16100, .75], [17000, .6], [17700, .8], [19200, .9], [19300, 0]],
-  tunnel: [[11300, 0], [11520, .9], [13000, 1], [13900, .75], [14038, .6], [14042, 0]],
-  padB: [[14038, 0], [14041, .85], [15500, .8], [16000, 0], [19150, 0], [19300, .8], [20100, .8], [HALF, .72]],
-  bassB: [[14038, 0], [14041, .85], [15700, .8], [16000, 0], [19240, 0], [19300, .8], [HALF, .85]],
-  arpB: [[14038, 0], [14041, .7], [15700, .8], [16000, .0], [19150, .0], [19350, .75], [HALF, .7]],
-  drums2: [[14038, 0], [14041, .8], [15800, .75], [16000, 0], [19300, 0], [19360, .75], [HALF, .85]],
-  leadB: [[14038, 0], [14060, .45], [14700, .8], [15350, .5], [15600, 0], [20080, 0], [20140, .8], [20900, .95], [HALF, 1]],
-  choirB: [[14038, 0], [14041, .6], [14800, .5], [15200, 0], [20500, 0], [20640, .55], [HALF, .9]],
-  drums3: [[20480, 0], [20560, .6], [20900, .8], [HALF, .9]],
+  padA: [[0, .7], [5770, .8], [5970, 1], [6445, 1], [6845, .8], [11145, .8], [11745, 0], [13701, 0], [15480, 0], [15985, .75], [18615, .8], [19315, .0]],
+  pianoA: [[0, .5], [60, .15], [420, .1], [900, .75], [2100, .8], [2300, .35], [3375, .7], [5375, .6], [5770, .9], [6445, 1], [6645, .5], [8145, .5], [8845, .95], [10245, .9], [10745, .6], [11245, .5], [11775, 0], [15680, 0], [16230, .8], [16965, 1], [18515, .9], [19115, .4], [19415, 0]],
+  arpA: [[0, 0], [40, .55], [2150, .75], [5670, .7], [5870, .16], [6420, .2], [6520, .75], [11245, .8], [11745, 0], [12940, 0], [13190, .22], [13640, .6], [13700, .7], [13703, 0], [15880, 0], [16350, .5], [16965, .4], [18515, .7], [19315, 0]],
+  bassA: [[0, 0], [380, 0], [430, .7], [5710, .8], [5790, 0], [6435, 0], [6475, .8], [11450, .8], [11725, 0], [15780, 0], [15985, .7], [16965, .55], [17715, .75], [19215, .8], [19315, 0]],
+  drums1: [[0, 0], [70, .5], [430, .8], [5710, .85], [5790, 0], [6435, 0], [6475, .85], [11450, .8], [11725, 0], [15780, 0], [15985, .75], [16965, .6], [17715, .8], [19215, .9], [19315, 0]],
+  tunnel: [[11540, 0], [11745, .9], [12980, 1], [13605, .75], [13700, .6], [13704, 0]],
+  padB: [[13700, 0], [13703, .85], [15380, .8], [15880, 0], [19165, 0], [19315, .8], [20120, .8], [HALF, .72]],
+  bassB: [[13700, 0], [13703, .85], [15580, .8], [15880, 0], [19255, 0], [19315, .8], [HALF, .85]],
+  arpB: [[13700, 0], [13703, .7], [15580, .8], [15880, .0], [19165, .0], [19365, .75], [HALF, .7]],
+  drums2: [[13700, 0], [13703, .8], [15680, .75], [15880, 0], [19315, 0], [19375, .75], [HALF, .85]],
+  leadB: [[13700, 0], [13750, .45], [14580, .8], [15230, .5], [15480, 0], [20095, 0], [20160, .8], [20900, .95], [HALF, 1]],
+  choirB: [[13700, 0], [13703, .6], [14680, .5], [15080, 0], [20525, 0], [20665, .55], [HALF, .9]],
+  drums3: [[20505, 0], [20585, .6], [20900, .8], [HALF, .9]],
 };
-const CROWD = [[0, 170, 1], [950, 1050, .5], [1960, 2200, .55], [3080, 3150, .35], [3700, 3780, .3], [5800, 5850, .3], [11150, 11200, .4], [14930, 14980, .3], [17050, 17380, .6], [17480, 17560, .4], [18520, 18640, .4], [19360, 19560, .6], [20120, 20500, .75], [20500, HALF, 1]];
+const CROWD = [[0, 170, 1], [950, 1050, .5], [1960, 2200, .55], [3130, 3215, .35], [3775, 3855, .3], [5870, 5920, .3], [10995, 11045, .4], [14815, 14865, .3], [17015, 17350, .6], [17470, 17565, .4], [18535, 18655, .4], [19375, 19575, .6], [20140, 20525, .75], [20525, HALF, 1]];
 const near = (s, r = 110) => { let m = 0; for (const [a, b, g] of CROWD) m = Math.max(m, g * Math.max(0, 1 - Math.max(0, a - s, s - b) / r) ** 1.5); return m; };
-const open = (s) => cv([[5000, 0], [5500, .5], [5750, .95], [6480, .9], [6700, .55], [9000, .6], [9900, .45], [10900, .1], [11400, 0], [14100, 0], [14350, .55], [15300, .4], [16500, .3], [17200, .2], [17700, 0]], s);
+const open = (s) => cv([[5075, 0], [5575, .5], [5820, .95], [6435, .9], [6545, .55], [8845, .6], [9745, .45], [10745, .1], [11245, 0], [13845, 0], [14225, .55], [15180, .4], [16470, .3], [17165, .2], [17715, 0]], s);
 const inn = (s) => s > T_IN - 10 && s < T_OUT ? Math.min(1, (s - T_IN + 10) / 60) : 0;
 const FX = {
-  kerb: (s) => near(s) * (s > 20900 ? .7 : .8) * (1 - inn(s)), roar: (s) => Math.max(cv([[19900, 0], [20150, .14], [20700, .34], [20950, .7], [HALF, 1]], s), cv([[0, .34], [170, .22], [330, 0]], s)),
-  wind: (s) => open(s) * .8, cable: (s) => cv([[5600, 0], [5850, .5], [6350, .4], [6600, 0]], s), sea: (s) => cv([[16700, 0], [17150, .7], [17900, .5], [18500, 0]], s), pack: (s) => cv([[0, .8], [2000, .6], [5000, .45], [11480, .5], [11560, .95], [14000, .95], [14080, .45], [HALF, .45]], s),
-  city: (s, n) => (.35 + .4 * n) * (1 - inn(s)) * (1 - open(s) * .6), birds: (s, n) => (1 - n) * cv([[0, .25], [4000, .1], [14000, 0], [16900, .3], [18800, .5], [19700, .2], [20900, .2], [HALF, .1]], s),
+  kerb: (s, n, d) => (d == null ? near(s) : Math.min(1, d) ** .8) * (s > 20900 ? .7 : .8) * (1 - inn(s)), roar: (s) => Math.max(cv([[19915, 0], [20170, .14], [20730, .34], [20950, .7], [HALF, 1]], s), cv([[0, .34], [170, .22], [330, 0]], s)),
+  wind: (s) => open(s) * .8, cable: (s) => cv([[5670, 0], [5920, .5], [6365, .4], [6495, 0]], s), sea: (s) => cv([[16670, 0], [17115, .7], [17915, .5], [18515, 0]], s), pack: (s) => cv([[0, .8], [2000, .6], [5075, .45], [11660, .5], [11775, .95], [13675, .95], [13795, .45], [HALF, .45]], s),
+  city: (s, n) => (.35 + .4 * n) * (1 - inn(s)) * (1 - open(s) * .6), birds: (s, n) => (1 - n) * cv([[0, .25], [4075, .1], [13675, 0], [16865, .3], [18815, .5], [19715, .2], [20900, .2], [HALF, .1]], s),
 };
 const LEN = { kerb: 15, roar: 17, wind: 19, cable: 16, sea: 15, birds: 14, city: 16, pack: 12 };
 const SHOTS = { tick: [10, 2.3, .22], tram: [0, 3, .5], horn: [4, 5.5, .42], air: [13, 3, .4], bells: [17, 3.4, .3] };
-const CUES = [[240, 'tick'], [620, 'tick'], [1180, 'tick'], [1720, 'tick'], [2080, 'bells'], [9250, 'horn'], [17120, 'horn'], [17480, 'horn'], [19420, 'bells'], [20130, 'tram'], [20360, 'tick'], [20540, 'tram'], [20760, 'bells'], [20860, 'tram'], [21010, 'bells']];
+const CUES = [[240, 'tick'], [620, 'tick'], [1180, 'tick'], [1720, 'tick'], [2080, 'bells'], [9095, 'horn'], [17085, 'horn'], [17470, 'horn'], [19435, 'bells'], [20150, 'tram'], [20380, 'tick'], [20565, 'tram'], [20775, 'bells'], [20860, 'tram'], [21010, 'bells']];
 export class Sound {
   constructor(asset) { this.asset = asset; this.raw = new Map(); this.buf = {}; this.n = {}; this.m = false; try { this.m = localStorage.getItem('fl.mute') === '1'; } catch {} this.finAt = null; }
   now() { return this.vt ?? this.ctx.currentTime; }
@@ -47,9 +48,9 @@ export class Sound {
   suspend(v) { if (!this.ctx || this.vt != null) return; v ? this.ctx.suspend() : this.ctx.resume(); }
   duck(v) { this.dk = v; } toggle() { this.m = !this.m; try { localStorage.setItem('fl.mute', this.m ? '1' : '0'); } catch {} if (this.ctx) this.master.gain.setTargetAtTime(this.m ? 0 : 1, this.now(), .05); return this.m; }
   // start a loop as though it had been playing since t0
-  voice(k, mus) { const b = this.buf[k], L = mus ? LOOP : LEN[k], s = this.ctx.createBufferSource(), g = this.ctx.createGain(); s.buffer = b; s.loop = true; s.loopStart = PRE; s.loopEnd = PRE + L; g.gain.value = 0; s.connect(g).connect(mus ? this.mus : this.fx); const w = this.now() + .03, ph = (((w - this.t0) % L) + L) % L; s.start(w, PRE + ph); this.n[k] = { s, g, v: 0, idle: 0 }; }
+  voice(k, mus) { const b = this.buf[k], L = mus ? LOOP : LEN[k], s = this.ctx.createBufferSource(), g = this.ctx.createGain(); s.buffer = b; s.loop = true; const r = mus ? RATE : 1; s.playbackRate.value = r; s.loopStart = PRE; s.loopEnd = PRE + L * r; g.gain.value = 0; s.connect(g).connect(mus ? this.mus : this.fx); const w = this.now() + .03, ph = (((w - this.t0) % L) + L) % L; s.start(w, PRE + ph * r); this.n[k] = { s, g, v: 0, idle: 0 }; }
   drop(k) { const v = this.n[k]; if (v) { try { v.s.stop(this.now()); } catch {} v.g.disconnect(); delete this.n[k]; } delete this.buf[k]; }
-  shot(k, at, g = 1, bus = this.fx) { const b = this.buf[k]; if (!b) return; const s = this.ctx.createBufferSource(), n = this.ctx.createGain(); s.buffer = b; n.gain.value = g; s.connect(n).connect(bus); s.start(at); return { s, n }; }
+  shot(k, at, g = 1, bus = this.fx) { const b = this.buf[k]; if (!b) return; const s = this.ctx.createBufferSource(), n = this.ctx.createGain(); s.buffer = b; if (bus === this.mus) s.playbackRate.value = RATE; n.gain.value = g; s.connect(n).connect(bus); s.start(at); return { s, n }; }
   cue(k) { const b = this.buf.oneshots, c = SHOTS[k]; if (!b) return; const s = this.ctx.createBufferSource(), g = this.ctx.createGain(); s.buffer = b; g.gain.value = c[2]; s.connect(g).connect(this.fx); s.start(this.now() + .02, c[0], c[1]); }
   // beats of the score since it began, as heard right now: one beat is one stride
   beats() { return (this.now() - (this.ctx.outputLatency || 0) - this.t0) / BEAT; }
@@ -62,17 +63,17 @@ export class Sound {
   }
   update(o) {
     if (!this.ctx || this.off) return; const now = this.now(), st = o.mode === 'stop', br = o.mode === 'bridge', fin = o.mode === 'fin'; if (!fin && this.fv) { this.fv.n.gain.setTargetAtTime(0, now, .3); this.fv = null; this.finAt = null; }
-    if (Math.abs(o.s - (this.ls ?? o.s)) > 400) this.jumped = true; const L = this.levels(o), F = {}; for (const k in FX) F[k] = FX[k](o.s, o.night); if (o.mode === 'intro') { F.kerb = .25; F.roar = .12; F.pack = 0; } if (br) { for (const k in F) F[k] = 0; F.wind = .85; F.pack = o.pack || 0; F.cable = cv([[8, .2], [20, .8], [34, .7], [44, .3]], o.br); F.sea = cv([[0, .8], [12, .3], [16, 0]], o.br); } if (fin) { const u = now - (this.finAt ?? now); F.roar = cv([[0, 1.15], [9, 1.1], [16, .7], [30, .42]], u); F.kerb = .8; F.pack = 0; F.wind = 0; } if (!o.moving) F.pack = 0;
+    if (Math.abs(o.s - (this.ls ?? o.s)) > 400) this.jumped = true; const L = this.levels(o), F = {}; for (const k in FX) F[k] = FX[k](o.s, o.night, o.kerb); if (o.mode === 'intro') { F.kerb = .25; F.roar = .12; F.pack = 0; } if (br) { for (const k in F) F[k] = 0; F.wind = .85; F.pack = o.pack || 0; F.cable = cv([[8, .2], [20, .8], [34, .7], [44, .3]], o.br); F.sea = cv([[0, .8], [12, .3], [16, 0]], o.br); } if (fin) { const u = now - (this.finAt ?? now); F.roar = cv([[0, 1.15], [9, 1.1], [16, .7], [30, .42]], u); F.kerb = .8; F.pack = 0; F.wind = 0; } if (!o.moving) F.pack = 0;
     for (const [T, mus] of [[L, 1], [F, 0]]) for (const k in mus ? M : FX) { let v = T[k] || 0; const g = this.n[k]; if (v > .012 && !g) { if (this.buf[k]) this.voice(k, mus); else this.load(k); } if (g) { if (Math.abs(v - g.v) > .008 || (v === 0 && g.v)) { g.g.gain.setTargetAtTime(v, now, fin ? .12 : this.jumped ? .18 : v > g.v ? .28 : .35); g.v = v; } if (v < .012 && !this.keep) { g.idle += o.dt; if (g.idle > 9) this.drop(k); } else g.idle = 0; } } this.jumped = false;
     // look ahead so that the next layers are ready before they are needed
-    if (!this.keep && (this.la = (this.la || 0) - o.dt) < 0) { this.la = 1; const s2 = o.s + 700 + (o.real ? 0 : 900); if (o.mode === 'run') { for (const k in M) if (!this.buf[k] && (cv(M[k], s2) > .01 || cv(M[k], o.s + 500) > .01)) this.load(k); for (const k in FX) if (!this.buf[k] && FX[k](s2, o.night) > .01) this.load(k); if (o.s > 11600 && o.s < 14040) { this.load('riser'); this.load('hits'); } if (o.s > 18500) this.load('finale'); if (o.s > 11300 && o.s < 14000 || o.real) this.load('breath'); } }
+    if (!this.keep && (this.la = (this.la || 0) - o.dt) < 0) { this.la = 1; const s2 = o.s + 700 + (o.real ? 0 : 900); if (o.mode === 'run') { for (const k in M) if (!this.buf[k] && (cv(M[k], s2) > .01 || cv(M[k], o.s + 500) > .01)) this.load(k); for (const k in FX) if (!this.buf[k] && FX[k](s2, o.night, o.kerb) > .01) this.load(k); if (o.s > 11600 && o.s < T_OUT) { this.load('riser'); this.load('hits'); } if (o.s > 18500) this.load('finale'); if (o.s > 11500 && o.s < T_OUT || o.real) this.load('breath'); } }
     const tun = inn(o.s) * (br || fin ? 0 : 1), set = (p, v, c = .15) => { if (p._v !== v) { p._v = v; p.setTargetAtTime(v, now, c); } };
-    set(this.echo.gain, Math.round(tun * 20) / 20 * .62); set(this.fxe.gain, Math.round(tun * 10) / 10 * .5); set(this.mlp.frequency, st ? 750 : o.s > 11330 && o.s < T_IN && !br && !fin && o.mode === 'run' ? Math.round(19000 * Math.exp(-(o.s - 11330) / 60) / 100) * 100 + 600 : tun ? 5200 : 19000, st ? .12 : .06); set(this.mus.gain, st ? .55 : o.real ? .36 : tun && !fin ? .85 : o.mode === 'intro' ? .7 : .92, .2); set(this.fx.gain, st ? .75 : .95);
+    set(this.echo.gain, Math.round(tun * 20) / 20 * .62); set(this.fxe.gain, Math.round(tun * 10) / 10 * .5); set(this.mlp.frequency, st ? 750 : o.s > T_IN - 160 && o.s < T_IN && !br && !fin && o.mode === 'run' ? Math.round(19000 * Math.exp(-(o.s - T_IN + 160) / 60) / 100) * 100 + 600 : tun ? 5200 : 19000, st ? .12 : .06); set(this.mus.gain, st ? .55 : o.real ? .36 : tun && !fin ? .85 : o.mode === 'intro' ? .7 : .92, .2); set(this.fx.gain, st ? .75 : .95);
     if (o.buzz) this.buzz(now + .01);
     // footsteps on the grid
     const gk = Math.ceil((now + .005 - this.t0) / (BEAT / 2)); if (this.step < gk || this.step > gk + 4) this.step = gk; while (this.t0 + this.step * BEAT / 2 < now + .14) { if (o.moving && o.mode === 'run' && this.buf.steps) { const b = this.buf.steps; if (this.on == null) { const d = b.getChannelData(0); let i = 0; while (i < 9000 && Math.abs(d[i]) < .03) i++; this.on = Math.max(0, i / b.sampleRate - .002); } const i = (this.step * 5 + (this.step >> 3)) % 12, s = this.ctx.createBufferSource(), g = this.ctx.createGain(), at = this.t0 + this.step * BEAT / 2; s.buffer = b; g.gain.value = (o.real ? 1 : tun ? .6 : .36) * (.9 + .2 * ((this.step * 7) % 5) / 5); s.connect(g).connect(this.ft); s.start(Math.max(now, at), this.on + i * .3, .24); if (this.step % 8 === 0 && this.buf.breath && (tun || o.real)) this.shot('breath', Math.max(now, at), o.real ? .95 : .2, this.ft); } this.step++; }
     this.beat = ((now - (this.ctx.outputLatency || 0) - this.t0) / BEAT % 1 + 1) % 1; 
-    if (o.mode === 'run') { const a = this.ls ?? 0, b = o.s; if (b > a && b - a < 60) { for (const [s, k] of CUES) if (a < s && b >= s) this.cue(k); if (this.buf.riser && !this.ris && b > 12800 && b < T_OUT) { let t = 0; for (let q = b; q < T_OUT && t < 7; q += 4) t += 4 / (o.v || journeyV(q)); if (t <= 5.95) { this.ris = this.shot('riser', now + .01, .9, this.mus); } } if (a < T_OUT && b >= T_OUT) this.shot('hits', now + .01, 1.05, this.mus); } if (b > T_OUT || b < 12800) this.ris = null; } if (st && this.ris) { this.ris.n.gain.setTargetAtTime(0, now, .1); this.ris = null; }
+    if (o.mode === 'run') { const a = this.ls ?? 0, b = o.s; if (b > a && b - a < 60) { for (const [s, k] of CUES) if (a < s && b >= s) this.cue(k); if (this.buf.riser && !this.ris && b > 12700 && b < T_OUT) { let t = 0; for (let q = b; q < T_OUT && t < 7; q += 4) t += 4 / (o.v || journeyV(q)); if (t <= 5.95 / RATE) { this.ris = this.shot('riser', now + .01, .9, this.mus); } } if (a < T_OUT && b >= T_OUT) this.shot('hits', now + .01, 1.05, this.mus); } if (b > T_OUT || b < 12700) this.ris = null; } if (st && this.ris) { this.ris.n.gain.setTargetAtTime(0, now, .1); this.ris = null; }
     this.ls = o.s;
   }
 }
